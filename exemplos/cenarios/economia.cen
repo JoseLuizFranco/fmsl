@@ -1,0 +1,8 @@
+# Cenário para o plugin MiniEconomia
+entrar Steve
+comando Steve /emprestimo 250.5
+comando Steve /emprestimo 5000
+comando Steve /emprestimo -3
+comando Steve /fatorial 10
+comando Steve /treinar 2
+esperar 60

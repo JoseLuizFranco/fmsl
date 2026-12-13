@@ -1,0 +1,30 @@
+Programa (plugin "MiniEconomia", versao "0.3", autor "Franco & Magela")
+├─ Var saldo_banco: decimal
+│  ├─ Decimal 1000
+├─ Var transacoes: inteiro
+│  ├─ Inteiro 0
+├─ Const TAXA: decimal
+│  ├─ Decimal 0.05
+├─ Funcao fatorial(n: inteiro): inteiro
+│  ├─ Se
+│  │  ├─ Binaria '<='
+│  │  │  ├─ Variavel n
+│  │  │  ├─ Inteiro 1
+│  │  ├─ Entao
+│  │  │  ├─ Retorne
+│  │  │  │  ├─ Inteiro 1
+│  ├─ Retorne
+│  │  ├─ Binaria '*'
+│  │  │  ├─ Variavel n
+│  │  │  ├─ Chamada fatorial(1 argumento)
+│  │  │  │  ├─ Binaria '-'
+│  │  │  │  │  ├─ Variavel n
+│  │  │  │  │  ├─ Inteiro 1
+├─ Funcao com_taxa(valor: decimal): decimal
+│  ├─ Retorne
+│  │  ├─ Binaria '+'
+│  │  │  ├─ Variavel valor
+│  │  │  ├─ Binaria '*'
+│  │  │  │  ├─ Variavel valor
+│  │  │  │  ├─ Variavel TAXA
+├─ Funcao bonus_por_nivel(nivel: inteiro): inteiro

@@ -1,0 +1,7 @@
+[1/4] pré-processamento ... ok (8 linhas úteis)
+[2/4] análise léxica ...... ok (26 tokens)
+erro sintático [SIN01] exemplos/invalidos/sintatico_falta_fim.fm:11:1: esperado 'fim' para fechar 'quando' (aberto na linha 6), mas foi encontrado 'comando'
+    11 | comando "oi"
+       | ^
+  dica: todo 'quando' precisa terminar com 'fim'
+[3/4] análise sintática ... FALHOU

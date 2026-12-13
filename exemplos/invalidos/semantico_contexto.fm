@@ -1,0 +1,7 @@
+# ESPERADO: SEM01
+# 'jogador' só existe dentro de eventos e comandos.
+plugin "Contexto"
+
+a_cada 10 segundos
+    enviar(jogador, "lembrete")
+fim

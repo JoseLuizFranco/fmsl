@@ -1,0 +1,29 @@
+== Plugin BoasVindas v1.0 habilitado ==
+>> Steve entrou no servidor
+[para Steve] Bem-vindo ao servidor, Steve! Você é o visitante #1
+[anúncio] Steve foi o primeiro a chegar hoje!
+[ação] Steve recebeu 1x DIAMOND
+>> Alex entrou no servidor
+[para Alex] Bem-vindo ao servidor, Alex! Você é o visitante #2
+>> <Alex> olá pessoal!
+>> <Steve> ajuda
+[para Steve] Comandos: /curar e /contagem <n>
+[evento cancelado]
+>> Steve executou /curar
+[para Steve] Sua vida já está cheia.
+>> Alex executou /contagem 3
+[para Alex] 3...
+[para Alex] 2...
+[para Alex] 1...
+[para Alex] Já!
+>> Alex executou /contagem abc
+[para Alex] uso correto: /contagem <n:inteiro>
+>> Alex executou /contagem 50
+[para Alex] O máximo é 10.
+>> Steve executou /voar
+[para Steve] comando desconhecido: /voar
+>> passam 60 segundos
+[anúncio] Total de visitas até agora: 2
+>> Alex saiu do servidor
+[console] Alex saiu. Jogadores restantes: 1
+== Plugin BoasVindas desabilitado ==

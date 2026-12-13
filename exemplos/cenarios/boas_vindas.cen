@@ -1,0 +1,12 @@
+# Cenário para o plugin BoasVindas
+entrar Steve
+entrar Alex
+conversar Alex olá pessoal!
+conversar Steve ajuda
+comando Steve /curar
+comando Alex /contagem 3
+comando Alex /contagem abc
+comando Alex /contagem 50
+comando Steve /voar
+esperar 60
+sair Alex

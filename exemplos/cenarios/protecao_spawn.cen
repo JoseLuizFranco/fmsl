@@ -1,0 +1,12 @@
+# Cenário para o plugin ProtecaoSpawn
+entrar Steve
+entrar Alex
+permissao Alex spawn.construir
+quebrar Steve STONE 10 64 10
+quebrar Alex STONE 10 64 10
+quebrar Steve DIAMOND_ORE 120 12 -340
+colocar Steve TNT 200 64 200
+comando Steve /bloqueios
+permissao Steve spawn.admin
+comando Steve /bloqueios
+comando Steve /spawn

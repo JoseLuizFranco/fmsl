@@ -1,0 +1,8 @@
+erro léxico [LEX03] exemplos/invalidos/lexico_numero_malformado.fm:4:21: número malformado '3.14.15'
+     4 | const PI: decimal = 3.14.15
+       |                     ^
+  dica: números decimais usam ponto e dígitos dos dois lados (ex.: 2.5); identificadores não podem começar com dígito
+erro léxico [LEX03] exemplos/invalidos/lexico_numero_malformado.fm:5:5: número malformado '2vidas'
+     5 | var 2vidas: inteiro = 2
+       |     ^
+  dica: números decimais usam ponto e dígitos dos dois lados (ex.: 2.5); identificadores não podem começar com dígito

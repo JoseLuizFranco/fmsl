@@ -1,0 +1,16 @@
+=== Código após o pré-processamento (50 linhas úteis) ===
+  1  [boas_vindas.fm:6]  plugin "BoasVindas" versao "1.0" autor "Franco & Magela"
+  2  [cores.fm:3]  const VERDE: texto = "&a"
+  3  [cores.fm:4]  const AMARELO: texto = "&e"
+  4  [cores.fm:5]  const VERMELHO: texto = "&c"
+  5  [boas_vindas.fm:10]  var visitas: inteiro = 0
+  6  [boas_vindas.fm:11]  const SAUDACAO: texto = "Bem-vindo ao servidor"
+  7  [boas_vindas.fm:12]  const VIDA_MAXIMA: decimal = 20.0
+  8  [boas_vindas.fm:16]  funcao saudar(nome: texto, numero: inteiro): texto
+  9  [boas_vindas.fm:17]  retorne VERDE + SAUDACAO + ", " + nome + "! Você é o visitante #" + numero
+ 10  [boas_vindas.fm:18]  fim
+ 11  [boas_vindas.fm:20]  quando entrar
+ 12  [boas_vindas.fm:21]  visitas = visitas + 1
+ 13  [boas_vindas.fm:22]  enviar(jogador, saudar(jogador.nome, visitas))
+ 14  [boas_vindas.fm:23]  se visitas == 1 entao
+ 15  [boas_vindas.fm:24]  anunciar(jogador.nome + " foi o primeiro a chegar hoje!")

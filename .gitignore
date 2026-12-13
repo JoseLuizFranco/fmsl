@@ -1,0 +1,19 @@
+# compilação
+build/
+runtime-java/paper/lib/
+
+# LaTeX
+relatorio/*.aux
+relatorio/*.lof
+relatorio/*.lol
+relatorio/*.lot
+relatorio/*.log
+relatorio/*.out
+relatorio/*.toc
+
+# vídeo (regeneráveis; o MP4 fica nas Releases do GitHub)
+video/node_modules/
+video/vozes/
+video/public/audio/
+video/out/*.mp4
+video/out/*.log

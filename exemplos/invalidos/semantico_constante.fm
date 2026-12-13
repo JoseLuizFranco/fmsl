@@ -1,0 +1,8 @@
+# ESPERADO: SEM12
+plugin "Constante"
+
+const LIMITE: inteiro = 10
+
+comando "limite"
+    LIMITE = 20
+fim

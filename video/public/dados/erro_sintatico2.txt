@@ -1,0 +1,4 @@
+erro sintático [SIN01] exemplos/invalidos/sintatico_comparacao_como_atribuicao.fm:7:13: esperado '=', mas foi encontrado '=='
+     7 |     visitas == visitas + 1
+       |             ^
+  dica: para ATRIBUIR use '='; '==' serve para COMPARAR

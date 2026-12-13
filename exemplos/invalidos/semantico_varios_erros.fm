@@ -1,0 +1,16 @@
+# ESPERADO: SEM03 SEM05 SEM06 SEM15
+# O analisador semântico não para no primeiro erro: reporta todos.
+plugin "VariosErros"
+
+var vidas: inteiro = 2.5
+
+funcao premio(): inteiro
+    retorne 100
+    escrever("nunca executa")
+fim
+
+quando entrar
+    se vidas entao
+        envia(jogador, "oi")
+    fim
+fim

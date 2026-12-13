@@ -1,0 +1,1262 @@
+% =====================================================================
+%  Relatório do Trabalho Final de Compiladores - PUC Goiás
+%  FMSL - Franco-Magela Scripting Language
+%  Compilar com:  pdflatex relatorio.tex  (duas vezes, para o sumário)
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ------------------------------------------------------------ dados
+\newcommand{\titulo}{FMSL: Franco-Magela Scripting Language}
+\newcommand{\subtitulo}{Projeto e implementação de um compilador para uma linguagem de\\ scripts em português voltada a plugins de servidores Minecraft}
+\newcommand{\autorA}{José Luiz Albino Caetano Franco}
+\newcommand{\autorB}{Gabriel Magela}
+\newcommand{\disciplina}{Compiladores}
+\newcommand{\linkvideo}{[inserir o link do vídeo]}
+\setlength{\emergencystretch}{3em}
+
+% ------------------------------------------------------------ fontes e idioma
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{tgtermes}            % Times (TeX Gyre Termes) no texto
+\renewcommand{\ttdefault}{lmtt}  % Latin Modern Mono nos códigos
+\usepackage{pmboxdraw}           % caracteres de desenho de caixa (├ ─ │) da AST
+\usepackage{amssymb}
+\usepackage[brazilian]{babel}
+\usepackage{csquotes}
+\usepackage[round,sort]{natbib}
+\setcitestyle{aysep={,}}
+
+% ------------------------------------------------------------ página (ABNT)
+\usepackage[a4paper,top=3cm,left=3cm,bottom=2cm,right=2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\usepackage{titlesec}
+\titleformat{\chapter}{\normalfont\large\bfseries}{\thechapter}{0.8em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection}{0.8em}{}
+
+% ------------------------------------------------------------ pacotes gerais
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,justification=centering]{caption}
+\usepackage[shortlabels]{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% ------------------------------------------------------------ cores e listagens
+\definecolor{fmAzul}{HTML}{1F4E79}
+\definecolor{fmVerde}{HTML}{2E7D32}
+\definecolor{fmLaranja}{HTML}{B85C00}
+\definecolor{fmRoxo}{HTML}{6A1B9A}
+\definecolor{fmCinza}{HTML}{6B6B6B}
+\definecolor{fmFundo}{HTML}{F6F8FA}
+\definecolor{fmBorda}{HTML}{D0D7DE}
+
+\usepackage{listings}
+\lstdefinelanguage{FMSL}{
+  morekeywords={plugin,versao,autor,var,const,funcao,retorne,quando,comando,descricao,
+    permissao,a_cada,segundos,se,entao,senao,enquanto,faca,repita,vezes,para,de,ate,fim,
+    e,ou,nao,incluir},
+  morekeywords=[2]{inteiro,decimal,texto,logico,Jogador,Bloco},
+  morekeywords=[3]{verdadeiro,falso,jogador,bloco,mensagem},
+  morekeywords=[4]{enviar,anunciar,escrever,curar,dar_item,teleportar,tocar_som,
+    cancelar_evento,tem_permissao,jogadores_online,tamanho},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+}
+\lstset{
+  basicstyle=\ttfamily\footnotesize\setstretch{1.0},
+  backgroundcolor=\color{fmFundo},
+  frame=single, rulecolor=\color{fmBorda}, framesep=4pt,
+  xleftmargin=6pt, xrightmargin=6pt,
+  breaklines=true, breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{fmCinza}{$\hookrightarrow$}\space},
+  columns=fixed, keepspaces=true, showstringspaces=false,
+  tabsize=4, upquote=true,
+  captionpos=t, abovecaptionskip=4pt, belowcaptionskip=4pt,
+  aboveskip=8pt, belowskip=8pt,
+  extendedchars=true,
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {à}{{\`a}}1 {À}{{\`A}}1 {â}{{\^a}}1 {ê}{{\^e}}1 {ô}{{\^o}}1
+    {Â}{{\^A}}1 {Ê}{{\^E}}1 {Ô}{{\^O}}1 {ã}{{\~a}}1 {õ}{{\~o}}1
+    {Ã}{{\~A}}1 {Õ}{{\~O}}1 {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1 {ü}{{\"u}}1
+    {ε}{{$\varepsilon$}}1 {→}{{$\rightarrow$}}1
+    {├}{{\textSFviii}}1 {─}{{\textSFx}}1 {│}{{\textSFxi}}1,
+}
+\lstdefinestyle{fm}{language=FMSL,
+  keywordstyle=\color{fmAzul}\bfseries,
+  keywordstyle=[2]\color{fmRoxo}\bfseries,
+  keywordstyle=[3]\color{fmLaranja},
+  keywordstyle=[4]\color{fmVerde},
+  commentstyle=\color{fmCinza}\itshape,
+  stringstyle=\color{fmLaranja!80!black},
+  numbers=left, numberstyle=\tiny\color{fmCinza}, numbersep=6pt, xleftmargin=16pt}
+\lstdefinestyle{c}{language=C,
+  keywordstyle=\color{fmAzul}\bfseries,
+  commentstyle=\color{fmCinza}\itshape,
+  stringstyle=\color{fmLaranja!80!black}}
+\lstdefinestyle{java}{language=Java,
+  keywordstyle=\color{fmAzul}\bfseries,
+  commentstyle=\color{fmCinza}\itshape,
+  stringstyle=\color{fmLaranja!80!black}}
+\lstdefinestyle{saida}{basicstyle=\ttfamily\scriptsize\setstretch{1.0},
+  backgroundcolor=\color{black!3}}
+\lstdefinestyle{gramatica}{basicstyle=\ttfamily\footnotesize\setstretch{1.0},
+  backgroundcolor=\color{white}, frame=single}
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Lista de códigos}
+
+\newcommand{\cod}[1]{\texttt{#1}}
+\newcommand{\fmsl}{\textsc{FMSL}}
+
+% =====================================================================
+\begin{document}
+
+% ------------------------------------------------------------ capa
+\begin{titlepage}
+  \centering
+  \setstretch{1.2}
+  {\large\bfseries PONTIFÍCIA UNIVERSIDADE CATÓLICA DE GOIÁS\par}
+  {\large ESCOLA POLITÉCNICA E DE ARTES\par}
+  {\large DISCIPLINA: \MakeUppercase{\disciplina}\par}
+  \vspace{2.8cm}
+  {\large \MakeUppercase{\autorA}\par}
+  {\large \MakeUppercase{\autorB}\par}
+  \vspace{3.2cm}
+  {\LARGE\bfseries \titulo\par}
+  \vspace{0.6cm}
+  {\large \subtitulo\par}
+  \vspace{2.2cm}
+  \begin{flushright}
+    \begin{minipage}{0.55\textwidth}
+      \setstretch{1.0}\small
+      Relatório técnico apresentado como Trabalho Final da disciplina de
+      \disciplina{} da Pontifícia Universidade Católica de Goiás, compreendendo
+      pré-processamento, análise léxica, análise sintática, análise semântica,
+      interpretação e tradução para a Máquina Virtual Java.
+    \end{minipage}
+  \end{flushright}
+  \vfill
+  {\large GOIÂNIA\par}
+  {\large 2026\par}
+\end{titlepage}
+
+% ------------------------------------------------------------ resumo
+\pagenumbering{roman}
+\chapter*{Resumo}
+\addcontentsline{toc}{chapter}{Resumo}
+Este relatório descreve o projeto e a implementação da \fmsl{} (\emph{Franco-Magela
+Scripting Language}), uma linguagem de programação de propósito específico, com
+sintaxe em português, destinada à escrita de \emph{plugins} para servidores do
+jogo Minecraft baseados na plataforma Paper. A linguagem foi concebida segundo
+três princípios: legibilidade para programadores iniciantes, regularidade
+sintática que favorece a geração de código por modelos de linguagem
+(abordagem \emph{LLM-first}) e verificação estática rigorosa. O compilador
+\cod{fmc}, implementado em C11, realiza pré-processamento (remoção de
+comentários, normalização de espaços e inclusão de arquivos com mapa de
+posições), análise léxica por autômato finito, análise sintática descendente
+recursiva sobre uma gramática livre de contexto LL(1) com 48 produções e
+análise semântica baseada em tabela de símbolos com escopos e sistema de tipos
+estático, com dezenove regras e mensagens de erro acompanhadas de dicas de
+correção. Como resultado final, o compilador oferece duas formas de
+processamento: um interpretador que executa o \emph{plugin} sobre um servidor
+simulado e um tradutor que gera código Java para a Máquina Virtual Java (JVM),
+executável tanto em um simulador quanto, por meio de um adaptador, como
+\emph{plugin} instalável em servidores Paper. Uma bateria de 36 testes
+automatizados comprova o funcionamento de todas as fases e a equivalência
+semântica entre a interpretação em C e a execução do código traduzido na JVM.
+
+\vspace{0.5cm}
+\noindent\textbf{Palavras-chave:} compiladores; análise léxica; análise
+sintática; análise semântica; linguagem de domínio específico; Máquina Virtual
+Java; Minecraft.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This report presents the design and implementation of FMSL (\emph{Franco-Magela
+Scripting Language}), a domain-specific language with Portuguese syntax for
+writing plugins for Paper-based Minecraft servers. The language follows three
+principles: readability for beginners, syntactic regularity that favours code
+generation by large language models (\emph{LLM-first}), and strict static
+checking. The \cod{fmc} compiler, written in C11, performs preprocessing,
+lexical analysis with a finite automaton, recursive-descent parsing over an
+LL(1) context-free grammar, and semantic analysis with a scoped symbol table
+and a static type system. As final results, it provides an interpreter running
+plugins on a simulated server and a translator that emits Java code for the
+Java Virtual Machine, runnable in a simulator or as a Paper plugin. Thirty-six
+automated tests confirm every phase and the semantic equivalence between the
+C interpreter and the translated code on the JVM.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} compilers; lexical analysis; parsing; semantic
+analysis; domain-specific language; Java Virtual Machine.
+
+% ------------------------------------------------------------ listas
+{\setstretch{1.0}
+\tableofcontents
+\listoffigures
+\listoftables
+\lstlistoflistings
+}
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+\chapter{Introdução}
+
+Compiladores são programas que traduzem um texto escrito em uma linguagem de
+origem para uma representação equivalente em outra linguagem, detectando e
+relatando erros ao longo do processo \citep{aho}. Mais do que uma ferramenta, o
+compilador é um conjunto organizado de fases — pré-processamento, análise
+léxica, análise sintática, análise semântica e síntese — em que cada fase
+transforma a representação do programa e acrescenta a ela informação.
+
+O objetivo deste trabalho é consolidar esses conceitos por meio da construção
+de uma linguagem própria e de seu compilador. Escolheu-se um domínio concreto e
+motivador: a escrita de \emph{plugins} para servidores de Minecraft. Hoje, um
+\emph{plugin} para a plataforma Paper \citep{paperdocs} é escrito em Java e exige
+conhecimento de orientação a objetos, de anotações, do sistema de eventos do
+Bukkit, de arquivos de configuração (\cod{plugin.yml}) e de ferramentas de
+construção. Para um iniciante — frequentemente um jovem jogador — a barreira de
+entrada é alta.
+
+A \fmsl{} propõe uma alternativa: uma linguagem pequena, em português, em que
+um \emph{plugin} completo cabe em poucas linhas, e cujo compilador traduz o
+código para Java, a linguagem nativa da plataforma. A linguagem também foi
+projetada para ser facilmente gerada por modelos de linguagem de grande porte
+(LLMs), uma forma cada vez mais comum de programar: sua sintaxe é regular, os
+tipos são explícitos e os erros são reportados com códigos estáveis, dicas de
+correção e, opcionalmente, em formato JSON.
+
+\section{Objetivos}
+
+\begin{itemize}
+  \item Definir a finalidade, os comandos e as regras da linguagem \fmsl{};
+  \item implementar, em C, o pré-processamento do código-fonte;
+  \item implementar o analisador léxico, com lista de tokens e detecção de erros;
+  \item especificar uma gramática livre de contexto e implementar o analisador
+        sintático correspondente;
+  \item implementar um analisador semântico com tabela de símbolos e
+        verificação de tipos;
+  \item produzir um resultado final demonstrável: interpretação e tradução
+        para a Máquina Virtual Java (JVM).
+\end{itemize}
+
+\section{Organização do texto}
+
+O Capítulo~\ref{cap:fundamentos} resume a fundamentação teórica. O
+Capítulo~\ref{cap:linguagem} apresenta a linguagem \fmsl{} e o
+Capítulo~\ref{cap:arquitetura}, a arquitetura do compilador. Os
+Capítulos~\ref{cap:pre} a~\ref{cap:semantico} descrevem, respectivamente, o
+pré-processamento, a análise léxica, a análise sintática e a análise
+semântica. O Capítulo~\ref{cap:resultado} trata da interpretação e da tradução
+para a JVM, o Capítulo~\ref{cap:testes} apresenta os testes e o
+Capítulo~\ref{cap:execucao} as instruções de execução. O
+Capítulo~\ref{cap:conclusao} conclui o trabalho.
+
+% =====================================================================
+\chapter{Fundamentação teórica}\label{cap:fundamentos}
+
+\section{Estrutura de um compilador}
+
+Segundo \citet{aho}, um compilador divide-se em uma etapa de \emph{análise},
+que decompõe o programa-fonte e verifica sua correção, e uma etapa de
+\emph{síntese}, que constrói o programa-alvo. A análise compreende três fases
+clássicas: a léxica, que agrupa caracteres em \emph{lexemas} e os classifica
+em \emph{tokens}; a sintática, que verifica se a sequência de tokens pode ser
+gerada pela gramática da linguagem e constrói uma árvore; e a semântica, que
+verifica a consistência do programa com regras que a gramática livre de
+contexto não consegue expressar, como declaração prévia de variáveis e
+compatibilidade de tipos. Muitas linguagens acrescentam uma fase anterior de
+\emph{pré-processamento}, responsável por remover comentários e expandir
+diretivas, como o \cod{\#include} da linguagem C \citep{kr}.
+
+\section{Análise léxica}
+
+Os padrões dos tokens são descritos por expressões regulares e reconhecidos por
+autômatos finitos determinísticos \citep{aho}. Duas regras orientam a
+implementação: a do \emph{maior casamento} (\emph{maximal munch}), segundo a
+qual o analisador consome o maior lexema possível (\cod{<=} é um único token, e
+não \cod{<} seguido de \cod{=}), e a da \emph{prioridade das palavras
+reservadas}, segundo a qual um lexema que casa tanto com o padrão de
+identificador quanto com uma palavra reservada é classificado como palavra
+reservada.
+
+\section{Análise sintática}
+
+Uma gramática livre de contexto (GLC) é uma quádrupla $G=(V,\Sigma,P,S)$, com
+não terminais $V$, terminais $\Sigma$, produções $P$ e símbolo inicial $S$
+\citep{aho}. Na análise \emph{descendente recursiva}, cada não terminal é
+implementado como uma função que reconhece suas produções. Quando a escolha da
+produção pode ser feita olhando apenas o próximo token, a gramática é dita
+LL(1) e o analisador dispensa retrocesso. Para isso a gramática não pode ter
+recursão à esquerda e deve estar fatorada à esquerda; os conjuntos FIRST das
+alternativas de cada não terminal precisam ser disjuntos \citep{cooper}.
+
+\section{Análise semântica}
+
+A análise semântica associa significado às construções sintaticamente
+corretas. Suas principais estruturas são a \emph{tabela de símbolos}, que
+registra os nomes declarados com seus atributos (tipo, escopo, se é constante),
+e o \emph{sistema de tipos}, conjunto de regras que atribui um tipo a cada
+expressão e determina quais combinações são válidas \citep{appel}. Um erro
+semântico ocorre quando o programa é gerado pela gramática, mas viola uma
+dessas regras.
+
+\section{Interpretação, tradução e a JVM}
+
+Concluída a análise, um processador de linguagem pode \emph{interpretar} a
+representação intermediária, executando-a diretamente, ou \emph{traduzi-la}
+para outra linguagem. Interpretadores que percorrem a árvore sintática
+(\emph{tree-walking interpreters}) são simples e adequados a linguagens de
+script \citep{nystrom}. A Máquina Virtual Java executa \emph{bytecode} gerado a
+partir de Java ou de outras linguagens \citep{jvmspec}; traduzir para Java
+permite reaproveitar o compilador \cod{javac} e todo o ecossistema da
+plataforma, estratégia adotada por diversas linguagens que rodam na JVM.
+
+% =====================================================================
+\chapter{A linguagem FMSL}\label{cap:linguagem}
+
+\section{Finalidade}
+
+A \fmsl{} (extensão \cod{.fm}) é uma linguagem de domínio específico para
+escrever \emph{plugins} de servidores Minecraft. Um \emph{plugin} reage a
+eventos do servidor (um jogador entra, quebra um bloco, envia uma mensagem),
+oferece comandos digitados pelos jogadores (\cod{/curar}) e executa tarefas
+periódicas. A \fmsl{} transforma esses três conceitos em construções de
+primeira classe da linguagem: \cod{quando}, \cod{comando} e \cod{a\_cada}.
+
+\section{Princípios de projeto}
+
+\begin{description}[style=nextline,leftmargin=0.6cm]
+  \item[Português e legibilidade.] Palavras-chave em português, inclusive para
+        operadores lógicos (\cod{e}, \cod{ou}, \cod{nao}); acentos são aceitos
+        como sinônimos (\cod{então}, \cod{função}).
+  \item[Uma forma para cada coisa.] Todo bloco termina com \cod{fim}; não há
+        chaves, ponto e vírgula nem indentação significativa.
+  \item[Tipos explícitos.] Toda variável declara tipo e valor inicial:
+        \cod{var pontos: inteiro = 0}.
+  \item[LLM-first.] Vocabulário pequeno e fechado (6 eventos, 11 funções
+        nativas, 11 propriedades), erros com códigos estáveis e dicas, saída
+        de erros em JSON e uma especificação compacta, no arquivo
+        \path{docs/FMSL_PARA_LLMS.md}, para ser usada como contexto de um
+        assistente de IA.
+  \item[Segurança.] Verificação estática de tipos e de contexto: não é
+        possível, por exemplo, cancelar um evento que não é cancelável.
+\end{description}
+
+\section{Elementos da linguagem}
+
+A Tabela~\ref{tab:construcoes} resume as construções. Os tipos são
+\cod{inteiro}, \cod{decimal}, \cod{texto}, \cod{logico}, \cod{Jogador} e
+\cod{Bloco}.
+
+\begin{table}[H]
+\centering
+\caption{Principais construções da \fmsl{}}\label{tab:construcoes}
+\small\setstretch{1.1}
+\begin{tabularx}{\textwidth}{>{\ttfamily\raggedright}p{6.4cm}X}
+\toprule
+\normalfont\bfseries Construção & \bfseries Significado \\
+\midrule
+plugin "Nome" versao "1.0" autor "A" & cabeçalho obrigatório do arquivo \\
+incluir "util/cores.fm" & insere outro arquivo (pré-processador) \\
+var x: inteiro = 0 \newline const MAX: decimal = 20.0 & variável e constante \\
+funcao f(a: inteiro): texto ... fim & função com parâmetros e retorno \\
+quando entrar ... fim & tratador de evento \\
+comando "dar" (n: inteiro) ... fim & comando \cod{/dar 5} com parâmetro tipado \\
+a\_cada 60 segundos ... fim & tarefa periódica \\
+se c entao ... senao se c entao ... senao ... fim & decisão com encadeamento \\
+enquanto c faca ... fim & repetição condicional \\
+repita 3 vezes ... fim & repetição contada \\
+para i de 1 ate 10 faca ... fim & repetição com contador \\
+retorne valor & retorno de função \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Os eventos, com suas variáveis de contexto, estão na
+Tabela~\ref{tab:eventos}, e as funções nativas, na Tabela~\ref{tab:nativas}.
+
+\begin{table}[H]
+\centering
+\caption{Eventos da \fmsl{}}\label{tab:eventos}
+\small\setstretch{1.1}
+\begin{tabular}{>{\ttfamily}l>{\ttfamily}lcl}
+\toprule
+\normalfont\bfseries Evento & \normalfont\bfseries Variáveis de contexto & \bfseries Cancelável & \bfseries Disparado quando \\
+\midrule
+entrar & jogador & não & o jogador entra no servidor \\
+sair & jogador & não & o jogador sai do servidor \\
+morrer & jogador & não & o jogador morre \\
+conversar & jogador, mensagem & sim & o jogador envia mensagem no chat \\
+quebrar\_bloco & jogador, bloco & sim & o jogador quebra um bloco \\
+colocar\_bloco & jogador, bloco & sim & o jogador coloca um bloco \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Funções nativas}\label{tab:nativas}
+\small\setstretch{1.1}
+\begin{tabularx}{\textwidth}{>{\ttfamily\raggedright}p{9.2cm}X}
+\toprule
+\normalfont\bfseries Assinatura & \bfseries Efeito \\
+\midrule
+enviar(j: Jogador, msg: texto) & mensagem privada \\
+anunciar(msg: texto) & mensagem para todos \\
+escrever(msg: texto) & registro no console \\
+curar(j: Jogador) & restaura a vida \\
+dar\_item(j: Jogador, item: texto, qtd: inteiro) & entrega itens \\
+teleportar(j: Jogador, x, y, z: decimal) & move o jogador \\
+tocar\_som(j: Jogador, som: texto) & reproduz um som \\
+cancelar\_evento() & cancela o evento atual \\
+tem\_permissao(j: Jogador, p: texto): logico & verifica permissão \\
+jogadores\_online(): inteiro & jogadores conectados \\
+tamanho(t: texto): inteiro & número de caracteres \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As propriedades acessíveis por ponto são \cod{jogador.nome}, \cod{.vida}
+(gravável), \cod{.nivel} (gravável), \cod{.mundo}, \cod{.x}, \cod{.y},
+\cod{.z}, e \cod{bloco.tipo}, \cod{.x}, \cod{.y}, \cod{.z}.
+
+\section{Exemplos de programas}
+
+O Código~\ref{cod:ola} mostra o menor \emph{plugin} possível e o
+Código~\ref{cod:bv}, o exemplo principal usado ao longo deste relatório.
+Outros dois exemplos completos estão no Apêndice~\ref{ap:exemplos}.
+
+\lstinputlisting[style=fm,caption={Programa \cod{ola.fm}},label=cod:ola]{../exemplos/validos/ola.fm}
+
+\lstinputlisting[style=fm,caption={Programa \cod{boas\_vindas.fm}},label=cod:bv]{../exemplos/validos/boas_vindas.fm}
+
+\lstinputlisting[style=fm,caption={Arquivo incluído \cod{util/cores.fm}},label=cod:cores]{../exemplos/validos/util/cores.fm}
+
+% =====================================================================
+\chapter{Arquitetura do compilador}\label{cap:arquitetura}
+
+O compilador \cod{fmc} é organizado em módulos, um por fase
+(Figura~\ref{fig:pipeline} e Tabela~\ref{tab:modulos}). Cada fase só é
+executada se a anterior terminar sem erros.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  fase/.style={draw=fmAzul, fill=fmAzul!8, rounded corners=3pt, minimum width=2.25cm,
+               minimum height=1.05cm, align=center, thick},
+  dado/.style={font=\scriptsize\itshape, text=fmCinza, align=center},
+  seta/.style={-{Stealth[length=2.2mm]}, thick, fmAzul},
+  final/.style={draw=fmVerde, fill=fmVerde!8, rounded corners=3pt, minimum width=2.6cm,
+               minimum height=1.0cm, align=center, thick},
+  node distance=0.62cm]
+  \node[fase] (src) {\cod{arquivo.fm}};
+  \node[fase, right=of src] (pre) {Pré-\\processador};
+  \node[fase, right=of pre] (lex) {Analisador\\léxico};
+  \node[fase, right=of lex] (sin) {Analisador\\sintático};
+  \node[fase, below=1.25cm of sin] (sem) {Analisador\\semântico};
+  \node[final, left=1.3cm of sem, yshift=0.75cm] (int) {Interpretador\\(servidor simulado)};
+  \node[final, left=1.3cm of sem, yshift=-0.75cm] (gen) {Gerador de\\código Java};
+  \node[final, left=0.9cm of gen] (jvm) {\cod{javac} $\rightarrow$ JVM\\Simulador / Paper};
+  \draw[seta] (src) -- (pre);
+  \draw[seta] (pre) -- node[dado, above=1pt]{texto\\limpo} (lex);
+  \draw[seta] (lex) -- node[dado, above=1pt]{tokens} (sin);
+  \draw[seta] (sin) -- node[dado, right=1pt]{AST} (sem);
+  \draw[seta] (sem.west) -- ++(-0.5,0) |- node[dado, pos=0.75, above]{AST anotada} (int.east);
+  \draw[seta] (sem.west) -- ++(-0.5,0) |- (gen.east);
+  \draw[seta] (gen) -- (jvm);
+\end{tikzpicture}
+\caption{Fases do compilador \cod{fmc} e dados trocados entre elas}\label{fig:pipeline}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Módulos do código-fonte}\label{tab:modulos}
+\small\setstretch{1.1}
+\begin{tabularx}{\textwidth}{>{\ttfamily}lrX}
+\toprule
+\normalfont\bfseries Arquivo & \bfseries Linhas & \bfseries Responsabilidade \\
+\midrule
+common.[ch] & 260 & memória, \emph{buffers} e diagnósticos com trecho do código e dica \\
+preproc.[ch] & 290 & Passo 1 — pré-processamento e mapa de posições \\
+lexer.[ch] & 360 & Passo 2 — analisador léxico \\
+parser.[ch] & 560 & Passo 3A — analisador sintático descendente recursivo \\
+ast.[ch] & 450 & árvore sintática e tabelas da linguagem \\
+semantic.[ch] & 630 & Passo 3B — tabela de símbolos e tipos \\
+interp.[ch] & 680 & interpretador e servidor simulado \\
+codegen\_java.[ch] & 590 & tradutor \fmsl{} $\rightarrow$ Java \\
+main.c & 120 & interface de linha de comando \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A interface de linha de comando expõe cada fase separadamente, o que permite
+demonstrar o efeito de cada uma: \cod{-{}-pre}, \cod{-{}-tokens}, \cod{-{}-ast},
+\cod{-{}-verificar}, \cod{-{}-executar} e \cod{-{}-java}. O Código~\ref{cod:verificar}
+mostra a verificação completa do exemplo principal.
+
+\lstinputlisting[style=saida,caption={Saída de \cod{fmc -{}-verificar boas\_vindas.fm}},label=cod:verificar]{saidas/verificar.txt}
+
+\section{Diagnósticos}
+
+Todas as fases relatam erros pela mesma função, \cod{diag\_erro}, que imprime
+a fase, um código estável (\cod{PRE}, \cod{LEX}, \cod{SIN}, \cod{SEM} ou
+\cod{EXE} seguido de um número), a posição \emph{no arquivo original}, o trecho
+da linha com um marcador \cod{\^{}} sob o erro e uma dica de correção. Com a
+opção \cod{-{}-json}, cada erro é emitido como um objeto JSON
+(Código~\ref{cod:json}), formato adequado para que ferramentas — inclusive
+assistentes de IA — corrijam o programa automaticamente.
+
+\lstinputlisting[style=saida,caption={Erros no formato JSON (\cod{-{}-json})},label=cod:json]{saidas/json.txt}
+
+% =====================================================================
+\chapter{Passo 1 — Pré-processamento}\label{cap:pre}
+
+O pré-processador (\cod{src/preproc.c}) lê o arquivo-fonte e produz um texto
+limpo para o analisador léxico, respeitando as regras da própria linguagem.
+Ele é implementado como um autômato de três estados — \cod{NORMAL},
+\cod{EM\_TEXTO} e \cod{EM\_COMENTARIO} — percorrido caractere a caractere
+(Figura~\ref{fig:automato-pre}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, node distance=3.6cm,
+  est/.style={circle, draw=fmAzul, fill=fmAzul!8, thick, minimum size=1.9cm, align=center},
+  seta/.style={-{Stealth[length=2mm]}, thick}]
+  \node[est] (n) {NORMAL};
+  \node[est, left=of n] (t) {EM\_\\TEXTO};
+  \node[est, right=of n] (c) {EM\_\\COMENT.};
+  \draw[seta] (n) to[bend left=18] node[above]{\cod{"}} (t);
+  \draw[seta] (t) to[bend left=18] node[below]{\cod{"} ou fim de linha} (n);
+  \draw[seta] (n) to[bend left=18] node[above]{\cod{/*}} (c);
+  \draw[seta] (c) to[bend left=18] node[below]{\cod{*/}} (n);
+  \draw[seta] (n) edge[loop above] node[above, align=center]{\cod{\#}: ignora até o fim da linha\\espaços: colapsa em um} (n);
+  \draw[seta] (t) edge[loop above] node[above]{copia} (t);
+  \draw[seta] (c) edge[loop above] node[above]{descarta} (c);
+\end{tikzpicture}
+\caption{Autômato do pré-processador}\label{fig:automato-pre}
+\end{figure}
+
+As transformações realizadas são:
+
+\begin{enumerate}
+  \item remoção de comentários de linha (\cod{\# ...}) e de bloco
+        (\cod{/* ... */}, possivelmente em várias linhas);
+  \item preservação de \cod{\#} e \cod{/*} quando aparecem dentro de textos
+        entre aspas — por exemplo, em \cod{"visitante \#1"};
+  \item normalização de espaços: tabulações e sequências de espaços tornam-se
+        um único espaço; espaços no início e no fim das linhas e linhas vazias
+        são removidos (espaços dentro de textos são mantidos);
+  \item normalização de quebras de linha (CRLF $\rightarrow$ LF);
+  \item a diretiva \cod{incluir "arquivo.fm"}, que insere o conteúdo já limpo
+        de outro arquivo, com caminho relativo ao arquivo que inclui, e
+        detecção de inclusão circular.
+\end{enumerate}
+
+Um cuidado essencial é o \textbf{mapa de posições}: para cada caractere do
+texto limpo, o pré-processador registra o arquivo, a linha e a coluna
+originais. Assim, um erro detectado pelo analisador sintático na linha 12 do
+texto limpo é reportado na linha e coluna corretas do arquivo original, mesmo
+após a remoção de comentários e a inclusão de outros arquivos. As colunas são
+contadas em caracteres UTF-8, e não em \emph{bytes}.
+
+\lstinputlisting[style=c,caption={Estado \cod{NORMAL} do autômato (\cod{preproc.c})},label=cod:prenormal]{trechos/pre_normal.c}
+
+O Código~\ref{cod:pre} mostra o resultado para \cod{boas\_vindas.fm}: os
+comentários desapareceram, as constantes de \cod{util/cores.fm} foram
+inseridas e cada linha indica sua origem.
+
+\lstinputlisting[style=saida,caption={Saída de \cod{fmc -{}-pre boas\_vindas.fm} (início)},label=cod:pre,lastline=22]{saidas/pre.txt}
+
+Os erros desta fase são \cod{PRE01} (comentário de bloco não fechado),
+\cod{PRE02} (arquivo incluído inexistente) e \cod{PRE03} (inclusão circular).
+
+\lstinputlisting[style=saida,caption={Erro de pré-processamento},label=cod:erropre]{saidas/pre_comentario_aberto.txt}
+
+% =====================================================================
+\chapter{Passo 2 — Análise léxica}\label{cap:lexico}
+
+O analisador léxico (\cod{src/lexer.c}) percorre o texto limpo e agrupa os
+caracteres em lexemas, classificando cada um em um token
+(Tabela~\ref{tab:tokens}). Cada token guarda o tipo, o lexema, o valor
+convertido (para números e textos) e a posição no arquivo original.
+
+\begin{table}[H]
+\centering
+\caption{Tokens reconhecidos pela \fmsl{}}\label{tab:tokens}
+\footnotesize\setstretch{1.1}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\bfseries Categoria & \bfseries Lexemas / padrão \\
+\midrule
+Palavras reservadas & \ttfamily plugin versao autor var const funcao retorne quando comando descricao permissao a\_cada segundos se entao senao enquanto faca repita vezes para de ate fim \\
+Tipos & \ttfamily inteiro decimal texto logico Jogador Bloco \\
+Operadores lógicos & \ttfamily e ou nao \\
+Literais lógicos & \ttfamily verdadeiro falso \\
+Identificador & \ttfamily [A-Za-z\_À-ú][A-Za-z0-9\_À-ú]* \normalfont (exceto reservadas) \\
+Número inteiro & \ttfamily [0-9]+ \\
+Número decimal & \ttfamily [0-9]+ \textbackslash. [0-9]+ \\
+Texto & \ttfamily " ( caractere | \textbackslash n | \textbackslash t | \textbackslash " | \textbackslash\textbackslash{} )* " \\
+Op. aritméticos & \ttfamily + - * / \% \\
+Op. relacionais & \ttfamily == != < <= > >= \\
+Atribuição & \ttfamily = \\
+Delimitadores & \ttfamily ( ) , : . \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Funcionamento}
+
+O laço principal (Código~\ref{cod:lexlaco}) funciona como um autômato finito:
+o primeiro caractere determina o ramo de reconhecimento — letra para
+identificadores e palavras reservadas, dígito para números, aspas para textos
+e símbolo para operadores e delimitadores. Cada ramo consome o maior lexema
+possível. Para os identificadores, o lexema é procurado em uma tabela de
+palavras reservadas; se encontrado, recebe o token da palavra, caso contrário,
+\cod{IDENT}.
+
+\lstinputlisting[style=c,caption={Laço principal do analisador léxico},label=cod:lexlaco]{trechos/lexer_laco.c}
+
+O reconhecimento de operadores aplica a regra do maior casamento: ao ler
+\cod{=}, o analisador verifica se o próximo caractere também é \cod{=} para
+decidir entre \cod{ATRIBUICAO} e \cod{IGUAL} (Código~\ref{cod:lexsimb}).
+
+\lstinputlisting[style=c,caption={Operadores e delimitadores (maior casamento)},label=cod:lexsimb]{trechos/lexer_simbolo.c}
+
+\section{Lista de tokens}
+
+O Código~\ref{cod:tokens} mostra a transformação de \cod{ola.fm}
+(Código~\ref{cod:ola}) em sequência de tokens, com posição, categoria, token e
+lexema. Observe que o texto \cod{"Olá, "} é um único token e que a palavra
+\cod{entrar} é um identificador — o nome do evento só é validado pela análise
+semântica.
+
+\lstinputlisting[style=saida,caption={Saída de \cod{fmc -{}-tokens ola.fm}},label=cod:tokens]{saidas/tokens_ola.txt}
+
+\section{Erros léxicos}
+
+São detectados caracteres inválidos (\cod{LEX01}), textos não terminados
+(\cod{LEX02}), números malformados (\cod{LEX03}) e escapes inválidos
+(\cod{LEX04}). O analisador não para no primeiro erro: registra cada um e
+continua, de modo que o programador veja todos de uma vez. Símbolos comuns em
+outras linguagens recebem dicas específicas (Código~\ref{cod:errolex}).
+
+\lstinputlisting[style=fm,caption={Programa com erros léxicos},label=cod:lexinv]{../exemplos/invalidos/lexico_caracteres_invalidos.fm}
+\lstinputlisting[style=saida,caption={Erros léxicos reportados},label=cod:errolex]{saidas/erro_lexico.txt}
+\lstinputlisting[style=saida,caption={Números malformados},label=cod:errolex2]{saidas/erro_lexico2.txt}
+
+Note que \cod{@moedas}, dentro do texto da linha 9, não gera erro: dentro de
+aspas, qualquer caractere é permitido.
+
+% =====================================================================
+\chapter{Passo 3A — Análise sintática}\label{cap:sintatico}
+
+\section{Gramática livre de contexto}
+
+A sintaxe da \fmsl{} é definida pela GLC a seguir, com símbolo inicial
+\cod{<programa>}. Os terminais são os tokens da Tabela~\ref{tab:tokens}
+(palavras entre aspas simples e nomes em maiúsculas) e $\varepsilon$ denota a
+cadeia vazia.
+
+\begin{lstlisting}[style=gramatica,caption={GLC da \fmsl{} (48 produções)},label=cod:glc]
+ 1 <programa>      ::= <cabecalho> <itens> FIM_ARQUIVO
+ 2 <cabecalho>     ::= 'plugin' TEXTO <versao_opc> <autor_opc>
+ 3 <versao_opc>    ::= 'versao' TEXTO | ε
+ 4 <autor_opc>     ::= 'autor' TEXTO | ε
+ 5 <itens>         ::= <item> <itens> | ε
+ 6 <item>          ::= <declaracao> | <funcao> | <evento> | <comando> | <temporizador>
+ 7 <declaracao>    ::= <modificador> IDENT ':' <tipo> '=' <expr>
+ 8 <modificador>   ::= 'var' | 'const'
+ 9 <tipo>          ::= 'inteiro' | 'decimal' | 'texto' | 'logico' | 'Jogador' | 'Bloco'
+10 <funcao>        ::= 'funcao' IDENT '(' <params_opc> ')' <retorno_opc> <bloco> 'fim'
+11 <retorno_opc>   ::= ':' <tipo> | ε
+12 <params_opc>    ::= <param> <params_resto> | ε
+13 <params_resto>  ::= ',' <param> <params_resto> | ε
+14 <param>         ::= IDENT ':' <tipo>
+15 <evento>        ::= 'quando' IDENT <bloco> 'fim'
+16 <comando>       ::= 'comando' TEXTO <cmd_params> <descricao_opc> <permissao_opc> <bloco> 'fim'
+17 <cmd_params>    ::= '(' <params_opc> ')' | ε
+18 <descricao_opc> ::= 'descricao' TEXTO | ε
+19 <permissao_opc> ::= 'permissao' TEXTO | ε
+20 <temporizador>  ::= 'a_cada' <expr> 'segundos' <bloco> 'fim'
+21 <bloco>         ::= <instrucao> <bloco> | ε
+22 <instrucao>     ::= <declaracao> | <se> | <enquanto> | <repita> | <para>
+                     | <retorne> | IDENT <resto_ident>
+23 <resto_ident>   ::= '(' <args_opc> ')' | <acessos> '=' <expr>
+24 <acessos>       ::= '.' IDENT <acessos> | ε
+25 <se>            ::= 'se' <expr> 'entao' <bloco> <senao>
+26 <senao>         ::= 'senao' <senao_resto> | 'fim'
+27 <senao_resto>   ::= <se> | <bloco> 'fim'
+28 <enquanto>      ::= 'enquanto' <expr> 'faca' <bloco> 'fim'
+29 <repita>        ::= 'repita' <expr> 'vezes' <bloco> 'fim'
+30 <para>          ::= 'para' IDENT 'de' <expr> 'ate' <expr> 'faca' <bloco> 'fim'
+31 <retorne>       ::= 'retorne' <expr> | 'retorne'
+32 <expr>          ::= <e> <ou_resto>
+33 <ou_resto>      ::= 'ou' <e> <ou_resto> | ε
+34 <e>             ::= <neg> <e_resto>
+35 <e_resto>       ::= 'e' <neg> <e_resto> | ε
+36 <neg>           ::= 'nao' <neg> | <comparacao>
+37 <comparacao>    ::= <soma> <comp_resto>
+38 <comp_resto>    ::= <op_rel> <soma> | ε
+39 <op_rel>        ::= '==' | '!=' | '<' | '<=' | '>' | '>='
+40 <soma>          ::= <termo> <soma_resto>
+41 <soma_resto>    ::= '+' <termo> <soma_resto> | '-' <termo> <soma_resto> | ε
+42 <termo>         ::= <unario> <termo_resto>
+43 <termo_resto>   ::= ('*' | '/' | '%') <unario> <termo_resto> | ε
+44 <unario>        ::= '-' <unario> | <primario>
+45 <primario>      ::= NUM_INTEIRO | NUM_DECIMAL | TEXTO | 'verdadeiro' | 'falso'
+                     | '(' <expr> ')' | IDENT <chamada_opc> <acessos>
+46 <chamada_opc>   ::= '(' <args_opc> ')' | ε
+47 <args_opc>      ::= <expr> <args_resto> | ε
+48 <args_resto>    ::= ',' <expr> <args_resto> | ε
+\end{lstlisting}
+
+\section{Propriedades da gramática}
+
+\begin{itemize}
+  \item \textbf{Sem recursão à esquerda.} Listas e operadores binários usam
+        não terminais \cod{\_resto} recursivos à direita, que na implementação
+        se tornam laços \cod{while}.
+  \item \textbf{Precedência e associatividade.} A hierarquia
+        \cod{expr} $\rightarrow$ \cod{e} $\rightarrow$ \cod{neg} $\rightarrow$
+        \cod{comparacao} $\rightarrow$ \cod{soma} $\rightarrow$ \cod{termo}
+        $\rightarrow$ \cod{unario} $\rightarrow$ \cod{primario} define a
+        precedência, da menor para a maior; os laços constroem a árvore com
+        associatividade à esquerda (\cod{a - b - c} = \cod{(a - b) - c}).
+        Comparações não são associativas: \cod{a < b < c} é rejeitado.
+  \item \textbf{Fatoração à esquerda.} Instruções que começam com
+        \cod{IDENT} são fatoradas na produção 23: o token seguinte (\cod{(},
+        \cod{.} ou \cod{=}) decide entre chamada e atribuição.
+  \item \textbf{LL(1).} Os conjuntos FIRST das alternativas são disjuntos
+        (Tabela~\ref{tab:first}); assim, o analisador decide sempre olhando um
+        único token, sem retrocesso.
+  \item \textbf{Quebras de linha não significativas.} Nenhuma instrução
+        começa com um token capaz de continuar uma expressão, por isso a
+        linguagem dispensa ponto e vírgula.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Conjuntos FIRST dos principais não terminais}\label{tab:first}
+\small\setstretch{1.1}
+\begin{tabular}{>{\ttfamily}l>{\ttfamily}l}
+\toprule
+\normalfont\bfseries Não terminal & \normalfont\bfseries FIRST \\
+\midrule
+<item> & var const funcao quando comando a\_cada \\
+<instrucao> & var const se enquanto repita para retorne IDENT \\
+<expr> & nao - ( NUM\_INTEIRO NUM\_DECIMAL TEXTO verdadeiro falso IDENT \\
+<senao> & senao fim \\
+<resto\_ident> & ( . = \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analisador descendente recursivo}
+
+Cada não terminal corresponde a uma função C em \cod{src/parser.c}. O
+Código~\ref{cod:soma} implementa as produções 40 e 41: a recursão à direita
+de \cod{<soma\_resto>} vira um laço que acumula a árvore à esquerda. O
+Código~\ref{cod:se} implementa as produções 25 a 27, incluindo o
+\cod{senao se} encadeado, que compartilha o \cod{fim} do \cod{se} externo.
+
+\lstinputlisting[style=c,caption={Produções 40--41 em C},label=cod:soma]{trechos/parser_soma.c}
+\lstinputlisting[style=c,caption={Produções 25--27 (\cod{se}/\cod{senao})},label=cod:se]{trechos/parser_se.c}
+
+\section{Árvore sintática abstrata}
+
+O resultado do analisador é uma árvore sintática abstrata (AST), cujos nós
+representam expressões (literais, variáveis, propriedades, chamadas, operações
+binárias e unárias), instruções e itens de topo (funções, eventos, comandos e
+temporizadores). A opção \cod{-{}-ast} imprime a árvore; o
+Código~\ref{cod:ast} corresponde a \cod{ola.fm}. Observe que a concatenação
+\cod{"Olá, " + jogador.nome + "!"} foi agrupada à esquerda.
+
+\lstinputlisting[style=saida,caption={AST de \cod{ola.fm} (\cod{fmc -{}-ast})},label=cod:ast]{saidas/ast_ola.txt}
+
+\section{Tratamento de erros sintáticos}
+
+Ao encontrar um token inesperado, o analisador emite uma mensagem no formato
+\enquote{esperado X, mas foi encontrado Y}, com dica, e interrompe a análise
+(modo pânico simplificado, por meio de \cod{longjmp}). Quando falta um
+\cod{fim}, a mensagem informa qual construção ficou aberta e em que linha
+(Código~\ref{cod:fechar}).
+
+\lstinputlisting[style=c,caption={Fechamento de blocos com mensagem de contexto},label=cod:fechar]{trechos/parser_fechar.c}
+
+\lstinputlisting[style=fm,caption={Entrada sintaticamente inválida: falta o \cod{fim} do \cod{se}},label=cod:faltafim]{../exemplos/invalidos/sintatico_falta_fim.fm}
+\lstinputlisting[style=saida,caption={Mensagem para \cod{sintatico\_falta\_fim.fm}},label=cod:faltafimsaida]{saidas/sintatico_falta_fim.txt}
+
+No exemplo, o \cod{fim} da linha 9, que o programador pretendia usar para o
+\cod{quando}, fecha o \cod{se}; o analisador então percebe, ao encontrar
+\cod{comando}, que o \cod{quando} aberto na linha 6 não foi fechado. Outros
+dois casos são mostrados a seguir.
+
+\lstinputlisting[style=saida,caption={Falta da palavra \cod{entao}},label=cod:faltaentao]{saidas/sintatico_falta_entao.txt}
+\lstinputlisting[style=saida,caption={Comparação usada no lugar de atribuição},label=cod:compatr]{saidas/sintatico_comparacao_como_atribuicao.txt}
+
+% =====================================================================
+\chapter{Passo 3B — Análise semântica}\label{cap:semantico}
+
+\section{Erro sintático versus erro semântico}
+
+Um \textbf{erro sintático} ocorre quando a sequência de tokens não pode ser
+derivada da gramática: falta uma palavra, um bloco não foi fechado, um
+operador está fora de lugar. Um \textbf{erro semântico} ocorre quando a
+sequência \emph{é} derivável — o programa está \enquote{bem escrito} —, mas
+viola uma regra de significado que a GLC não captura, como o uso de uma
+variável não declarada ou uma atribuição entre tipos incompatíveis. Esse tipo
+de regra depende de contexto (o que foi declarado antes, com que tipo) e, por
+isso, não pode ser expresso por uma gramática livre de contexto.
+
+O Código~\ref{cod:semtipo} é sintaticamente válido: a linha 9,
+\cod{pontos = "dez"}, deriva da produção 23 (\cod{IDENT <acessos> '='
+<expr>}). Todas as fases sintáticas aceitam o programa, mas a análise
+semântica o rejeita, porque \cod{pontos} é \cod{inteiro} e recebe um
+\cod{texto} (Código~\ref{cod:semtiposaida}).
+
+\lstinputlisting[style=fm,caption={Programa sintaticamente válido e semanticamente inválido},label=cod:semtipo]{../exemplos/invalidos/semantico_tipo_incompativel.fm}
+\lstinputlisting[style=saida,caption={As três primeiras fases aceitam; a semântica rejeita},label=cod:semtiposaida]{saidas/semantico_tipo_incompativel.txt}
+
+\section{Tabela de símbolos e escopos}
+
+A tabela de símbolos é uma pilha de entradas (nome, tipo, constante,
+variável de contexto, posição e nível de escopo). Abrir um bloco incrementa o
+nível; fechá-lo remove da pilha todas as entradas daquele nível. A busca
+percorre a pilha do topo para a base, encontrando primeiro o nome mais
+interno. As variáveis globais ficam no nível 0; ao analisar um evento, as
+variáveis de contexto (\cod{jogador}, \cod{bloco}, \cod{mensagem}) são
+declaradas no nível 1, como somente leitura.
+
+\lstinputlisting[style=c,caption={Declaração com verificação de duplicidade},label=cod:declarar]{trechos/sem_declarar.c}
+
+\section{Regras implementadas}
+
+As duas regras principais são a \textbf{declaração de variáveis} (uso sem
+declaração e declaração duplicada) e a \textbf{compatibilidade de tipos}.
+Para nomes desconhecidos, o analisador sugere o nome declarado mais parecido,
+calculando a distância de edição de Levenshtein (Código~\ref{cod:naodecl}).
+
+\begin{table}[H]
+\centering
+\caption{Regras de tipos das operações}\label{tab:tipos}
+\small\setstretch{1.1}
+\begin{tabular}{>{\ttfamily}lll}
+\toprule
+\normalfont\bfseries Operador & \bfseries Operandos & \bfseries Resultado \\
+\midrule
++ & número, número & inteiro, se ambos inteiros; senão decimal \\
++ & texto e (texto, número ou logico) & texto (concatenação) \\
+- * / & número, número & inteiro ou decimal \\
+\% & inteiro, inteiro & inteiro \\
+< <= > >= & número, número & logico \\
+== != & dois números, dois textos ou dois logicos & logico \\
+e ou & logico, logico & logico \\
+nao & logico & logico \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na atribuição e na passagem de parâmetros, o valor é aceito se tiver o mesmo
+tipo do destino ou se for \cod{inteiro} com destino \cod{decimal} (promoção
+sem perda). A conversão contrária é proibida (Código~\ref{cod:compat}).
+
+\lstinputlisting[style=c,caption={Compatibilidade entre tipos},label=cod:compat]{trechos/sem_compativel.c}
+\lstinputlisting[style=c,caption={Verificação de uma atribuição},label=cod:atrib]{trechos/sem_atrib.c}
+
+A Tabela~\ref{tab:regras} lista todas as regras verificadas.
+
+\begin{longtable}{>{\ttfamily}lp{11.2cm}}
+\caption{Regras semânticas da \fmsl{}}\label{tab:regras}\\
+\toprule
+\normalfont\bfseries Código & \bfseries Regra \\
+\midrule
+\endfirsthead
+\toprule
+\normalfont\bfseries Código & \bfseries Regra \\
+\midrule
+\endhead
+SEM01 & variável usada sem declaração (inclui \cod{jogador} fora de contexto) \\
+SEM02 & declaração duplicada no mesmo escopo ou que esconde outra \\
+SEM03 & tipo incompatível em declaração, atribuição, \cod{repita}, \cod{para} ou \cod{a\_cada} \\
+SEM04 & operandos incompatíveis com o operador \\
+SEM05 & condição de \cod{se} ou \cod{enquanto} que não é \cod{logico} \\
+SEM06 & chamada de função inexistente \\
+SEM07 & quantidade de argumentos diferente da de parâmetros \\
+SEM08 & tipo de argumento incompatível \\
+SEM09 & evento desconhecido \\
+SEM10 & propriedade inexistente \\
+SEM11 & atribuição a propriedade somente leitura \\
+SEM12 & atribuição a constante ou a variável de contexto \\
+SEM13 & \cod{retorne} inválido (com ou sem valor no lugar errado, ou de tipo errado) \\
+SEM14 & função com retorno que pode terminar sem \cod{retorne} \\
+SEM15 & código inalcançável após \cod{retorne} \\
+SEM16 & \cod{cancelar\_evento()} em evento não cancelável \\
+SEM17 & função sem valor usada em expressão \\
+SEM18 & função, evento ou comando definido duas vezes \\
+SEM19 & valor inválido (intervalo nulo, nome ou parâmetro de comando) \\
+\bottomrule
+\end{longtable}
+
+A regra SEM14 exige uma análise de fluxo simples: uma instrução \emph{garante
+retorno} se for um \cod{retorne}, ou um \cod{se} com \cod{senao} em que ambos
+os ramos garantem retorno; um bloco garante retorno se alguma de suas
+instruções garantir. Laços nunca garantem retorno, pois podem executar zero
+vezes.
+
+\section{Demonstrações}
+
+\lstinputlisting[style=saida,caption={Variável não declarada, com sugestão},label=cod:naodecl]{saidas/semantico_nao_declarada.txt}
+\lstinputlisting[style=saida,caption={Evento desconhecido, com sugestão},label=cod:evdesc]{saidas/semantico_evento_desconhecido.txt}
+
+Diferentemente do analisador sintático, o semântico prossegue após um erro e
+relata todos. Para evitar erros em cascata, uma expressão com erro recebe o
+tipo especial \cod{<erro>}, compatível com qualquer outro
+(Códigos~\ref{cod:varios} e~\ref{cod:variossaida}).
+
+\lstinputlisting[style=fm,caption={Programa com quatro erros semânticos},label=cod:varios]{../exemplos/invalidos/semantico_varios_erros.fm}
+\lstinputlisting[style=saida,caption={Todos os erros são relatados},label=cod:variossaida]{saidas/semantico_varios_erros.txt}
+
+\section{Anotação da árvore}
+
+Além de validar, o analisador semântico anota a AST: registra o tipo de cada
+expressão, liga cada chamada à função correspondente (do usuário ou nativa) e
+cada acesso \cod{a.b} à propriedade. As fases seguintes dependem dessas
+anotações: o operador \cod{+}, por exemplo, é executado como soma ou como
+concatenação conforme o tipo calculado nesta fase.
+
+% =====================================================================
+\chapter{Resultado final: interpretação e tradução para a JVM}\label{cap:resultado}
+
+\section{Interpretador e servidor simulado}
+
+O interpretador (\cod{src/interp.c}) percorre a AST anotada. Os valores são
+representados por uma união etiquetada e as variáveis, por uma pilha com
+quadros (\emph{frames}) para funções e eventos. Como um \emph{plugin} reage a
+eventos, a execução é conduzida por um \textbf{arquivo de cenário}
+(\cod{.cen}), em que cada linha simula uma ação no servidor
+(Código~\ref{cod:cenario}).
+
+\lstinputlisting[style=saida,caption={Cenário \cod{boas\_vindas.cen}},label=cod:cenario]{../exemplos/cenarios/boas_vindas.cen}
+
+O interpretador habilita o \emph{plugin} (inicializa as variáveis globais na
+ordem do código), dispara os eventos e comandos descritos, avança o relógio
+para os temporizadores e, ao final, desabilita o \emph{plugin}
+(Código~\ref{cod:exec}). Linhas iniciadas por \cod{>>} descrevem o que ocorreu
+no servidor; as demais são efeitos do \emph{plugin}.
+
+\lstinputlisting[style=saida,caption={Execução de \cod{boas\_vindas.fm} com o cenário},label=cod:exec]{saidas/exec_boas_vindas.txt}
+
+Na execução observam-se: o contador global de visitas; o desvio
+\cod{se}/\cod{senao se}; a mensagem \enquote{ajuda} cancelada; o laço
+\cod{para} da contagem regressiva; a conversão do argumento de comando, com
+mensagem de uso quando ele não é inteiro; o \cod{retorne} antecipado; o
+comando desconhecido e o temporizador de 60 segundos. Erros de execução, como
+divisão por zero (\cod{EXE01}) e recursão excessiva (\cod{EXE02}), são
+relatados com a posição no código-fonte.
+
+\section{Tradução para Java}
+
+O gerador (\cod{src/codegen\_java.c}) traduz a AST anotada para uma classe Java.
+A Tabela~\ref{tab:mapa} resume o mapeamento.
+
+\begin{table}[H]
+\centering
+\caption{Mapeamento \fmsl{} $\rightarrow$ Java}\label{tab:mapa}
+\small\setstretch{1.1}
+\begin{tabularx}{\textwidth}{>{\ttfamily\raggedright}p{5.6cm}>{\ttfamily\raggedright\arraybackslash}X}
+\toprule
+\normalfont\bfseries FMSL & \normalfont\bfseries Java gerado \\
+\midrule
+inteiro / decimal / texto / logico & long / double / String / boolean \\
+var global & campo privado, inicializado em \texttt{iniciar()} \\
+funcao f(...) & private ... fn\_f(...) \\
+quando quebrar\_bloco & quandoQuebrarBloco(Jogador, Bloco, Evento) \\
+comando "dar" (n: inteiro) & comando\_dar(...) + registrarComando(...) \\
+a\_cada 60 segundos & temporizador\_1() + aCada(60L, ...) \\
+se / senao se / senao & if / else if / else \\
+enquanto / para & while / for \\
+repita n vezes & for com contador oculto \\
+texto + número & "..." + FM.txt(n) \\
+a / b, a \% b & FM.div(a, b), FM.mod(a, b) \\
+texto == texto & FM.igual(a, b) \\
+cancelar\_evento() & evento\_\_.cancelar() \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As funções auxiliares da classe \cod{FM} garantem que a semântica do código
+traduzido seja idêntica à do interpretador: a formatação de decimais (duas
+casas, sem zeros à direita, arredondamento \emph{half-even} sobre o valor
+binário exato, igual ao \cod{printf} do C), a comparação de textos por
+conteúdo e o erro de divisão por zero. O Código~\ref{cod:gense} mostra a
+geração do \cod{se} com \cod{senao se}, e o Código~\ref{cod:java}, o Java
+gerado para \cod{boas\_vindas.fm}.
+
+\lstinputlisting[style=c,caption={Geração de \cod{if}/\cod{else if}/\cod{else}},label=cod:gense]{trechos/gen_se.c}
+
+\lstinputlisting[style=java,caption={Java gerado a partir de \cod{boas\_vindas.fm}},label=cod:java]{saidas/BoasVindas.java}
+
+\section{Execução na JVM}
+
+A classe gerada estende \cod{ScriptFM}, que não depende do Paper: ela registra
+os tratadores e expõe as funções nativas com os mesmos nomes da \fmsl{}. Um
+\emph{hospedeiro} fornece o servidor e dispara os eventos. Há dois
+hospedeiros (Figura~\ref{fig:jvm}): o \textbf{simulador de console}
+(classe \path{br.pucgo.fm.sim.Simulador}), que lê os mesmos cenários do interpretador,
+e o \textbf{adaptador Paper} (\cod{FmPaperPlugin}), que converte eventos do
+Bukkit/Paper (\cod{PlayerJoinEvent}, \cod{BlockBreakEvent},
+\cod{AsyncChatEvent}...) em eventos da \fmsl{}, liga os comandos do
+\cod{plugin.yml} e agenda os temporizadores (20 \emph{ticks} por segundo).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, node distance=0.7cm,
+  caixa/.style={draw=fmAzul, fill=fmAzul!8, rounded corners=3pt, thick, align=center, minimum height=1cm, minimum width=2.6cm},
+  host/.style={draw=fmVerde, fill=fmVerde!8, rounded corners=3pt, thick, align=center, minimum height=1cm, minimum width=3.4cm},
+  seta/.style={-{Stealth[length=2mm]}, thick}]
+  \node[caixa] (fm) {\cod{boas\_vindas.fm}};
+  \node[caixa, right=of fm] (java) {\cod{BoasVindas.java}\\\scriptsize extends ScriptFM};
+  \node[caixa, right=of java] (bc) {\emph{bytecode}\\\scriptsize (\cod{javac})};
+  \node[host, above right=0.2cm and 0.9cm of bc] (sim) {Simulador (console)\\\scriptsize mesmos cenários \cod{.cen}};
+  \node[host, below right=0.2cm and 0.9cm of bc] (paper) {Servidor Paper\\\scriptsize \cod{FmPaperPlugin} + \cod{plugin.yml}};
+  \draw[seta] (fm) -- node[above, font=\scriptsize]{\cod{fmc -{}-java}} (java);
+  \draw[seta] (java) -- (bc);
+  \draw[seta] (bc.east) -- (sim.west);
+  \draw[seta] (bc.east) -- (paper.west);
+\end{tikzpicture}
+\caption{Da \fmsl{} à JVM: o mesmo código roda no simulador e no Paper}\label{fig:jvm}
+\end{figure}
+
+O \emph{script} \cod{scripts/fm-jvm.sh} automatiza o processo: traduz com
+\cod{fmc}, compila o \emph{runtime} e a classe gerada com \cod{javac} e executa
+o simulador na JVM (Código~\ref{cod:jvm}). A saída é \textbf{idêntica, linha a
+linha}, à do interpretador em C para o mesmo cenário — o que é verificado
+automaticamente pelos testes.
+
+\lstinputlisting[style=saida,caption={Mensagens da tradução e da compilação para a JVM},label=cod:jvmerr]{saidas/jvm_protecao_err.txt}
+\lstinputlisting[style=saida,caption={\cod{protecao\_spawn.fm} executado na JVM},label=cod:jvm]{saidas/jvm_protecao.txt}
+
+\section{\emph{Plugin} para servidores Paper}
+
+O \emph{script} \cod{scripts/fm-paper.sh} baixa a API do Paper 1.21.11 e suas
+dependências de compilação, compila o \emph{runtime}, o adaptador e o código
+gerado com \cod{javac -{}-release 21}, e empacota o resultado, junto com o
+\cod{plugin.yml} gerado (Código~\ref{cod:yml}), em um arquivo \cod{.jar}
+pronto para ser copiado para a pasta \cod{plugins/} de um servidor. A
+compilação contra a API real do Paper foi verificada para os exemplos do
+projeto.
+
+\lstinputlisting[style=saida,caption={\cod{plugin.yml} gerado para \cod{boas\_vindas.fm}},label=cod:yml]{saidas/plugin.yml}
+
+% =====================================================================
+\chapter{Testes}\label{cap:testes}
+
+Os arquivos de teste estão em \cod{exemplos/}: quatro programas válidos com
+seus cenários e 24 programas inválidos, cada um com o código de erro esperado
+declarado em um comentário \cod{\# ESPERADO:} no cabeçalho
+(Tabela~\ref{tab:invalidos}). O \emph{script} \cod{testes/executar\_testes.sh}
+(\cod{make testes}) executa quatro grupos de verificação:
+
+\begin{enumerate}
+  \item os programas válidos devem passar por todas as análises;
+  \item a saída do interpretador deve coincidir com o gabarito em
+        \cod{testes/esperado/};
+  \item cada programa inválido deve ser rejeitado (código de saída 1) com
+        \emph{todos} os códigos de erro esperados, lidos da saída JSON;
+  \item o código Java gerado, executado na JVM, deve produzir exatamente a
+        mesma saída que o interpretador.
+\end{enumerate}
+
+{\small
+\begin{longtable}{>{\ttfamily}p{8.3cm}>{\ttfamily}p{3.1cm}l}
+\caption{Programas inválidos e erros esperados}\label{tab:invalidos}\\
+\toprule
+\normalfont\bfseries Arquivo & \normalfont\bfseries Código & \bfseries Fase \\
+\midrule
+\endfirsthead
+\toprule
+\normalfont\bfseries Arquivo & \normalfont\bfseries Código & \bfseries Fase \\
+\midrule
+\endhead
+pre\_comentario\_aberto.fm & PRE01 & pré-processamento \\
+pre\_inclusao\_inexistente.fm & PRE02 & pré-processamento \\
+lexico\_caracteres\_invalidos.fm & LEX01 & léxica \\
+lexico\_texto\_nao\_terminado.fm & LEX02 & léxica \\
+lexico\_numero\_malformado.fm & LEX03 & léxica \\
+sintatico\_falta\_fim.fm & SIN01 & sintática \\
+sintatico\_falta\_entao.fm & SIN01 & sintática \\
+sintatico\_comparacao\_como\_atribuicao.fm & SIN01 & sintática \\
+sintatico\_expressao\_incompleta.fm & SIN01 & sintática \\
+sintatico\_instrucao\_fora\_de\_bloco.fm & SIN01 & sintática \\
+sintatico\_sem\_cabecalho.fm & SIN01 & sintática \\
+semantico\_nao\_declarada.fm & SEM01 & semântica \\
+semantico\_contexto.fm & SEM01 & semântica \\
+semantico\_declaracao\_duplicada.fm & SEM02 & semântica \\
+semantico\_tipo\_incompativel.fm & SEM03 & semântica \\
+semantico\_operandos.fm & SEM04 & semântica \\
+semantico\_condicao.fm & SEM05 & semântica \\
+semantico\_argumentos.fm & SEM08 & semântica \\
+semantico\_evento\_desconhecido.fm & SEM09 & semântica \\
+semantico\_somente\_leitura.fm & SEM11 & semântica \\
+semantico\_constante.fm & SEM12 & semântica \\
+semantico\_retorno\_faltando.fm & SEM14 & semântica \\
+semantico\_cancelar\_nao\_cancelavel.fm & SEM16 & semântica \\
+semantico\_varios\_erros.fm & SEM03 SEM05 SEM06 SEM15 & semântica \\
+\bottomrule
+\end{longtable}}
+
+\lstinputlisting[style=saida,caption={Execução da bateria de testes},label=cod:testes]{saidas/testes.txt}
+
+Adicionalmente, o compilador foi executado em todos os modos, sobre todos os
+exemplos, com o \emph{AddressSanitizer} e o \emph{UndefinedBehaviorSanitizer}
+do GCC, sem nenhum erro de memória ou comportamento indefinido, e foi
+submetido a 300 entradas aleatórias (\emph{fuzzing}) sem falhas.
+
+% =====================================================================
+\chapter{Instruções de execução}\label{cap:execucao}
+
+Requisitos: GCC com suporte a C11 e \cod{make}; para a parte JVM, JDK 21 ou
+superior. No diretório do projeto:
+
+\begin{lstlisting}[style=saida]
+make                       # compila o fmc em build/fmc
+make testes                # executa os 36 testes
+
+./build/fmc --pre       exemplos/validos/boas_vindas.fm   # Passo 1
+./build/fmc --tokens    exemplos/validos/ola.fm           # Passo 2
+./build/fmc --ast       exemplos/validos/ola.fm           # Passo 3A
+./build/fmc --verificar exemplos/validos/boas_vindas.fm   # Passo 3B
+./build/fmc --executar  exemplos/validos/boas_vindas.fm exemplos/cenarios/boas_vindas.cen
+./build/fmc --java build/java/bv exemplos/validos/boas_vindas.fm
+./build/fmc --json exemplos/invalidos/semantico_varios_erros.fm
+
+./scripts/fm-jvm.sh   exemplos/validos/boas_vindas.fm exemplos/cenarios/boas_vindas.cen
+./scripts/fm-paper.sh exemplos/validos/boas_vindas.fm  # gera build/paper/BoasVindas.jar
+\end{lstlisting}
+
+Os códigos de saída do \cod{fmc} são: 0 (sucesso), 1 (erro de compilação),
+2 (uso incorreto), 3 (erro de execução).
+
+\section*{Materiais entregues}
+\addcontentsline{toc}{section}{Materiais entregues}
+\begin{itemize}
+  \item Código-fonte completo (\cod{src/}, \cod{runtime-java/}, \cod{scripts/});
+  \item arquivos de teste válidos e inválidos (\cod{exemplos/}, \cod{testes/});
+  \item lista de tokens e gramática (\cod{docs/tokens.md}, \cod{docs/gramatica.md}
+        e Capítulos~\ref{cap:lexico} e~\ref{cap:sintatico});
+  \item descrição das regras semânticas (\cod{docs/semantica.md} e
+        Capítulo~\ref{cap:semantico});
+  \item documentação (\cod{README.md} e este relatório);
+  \item link da gravação: \textbf{\linkvideo};
+  \item legendas do vídeo: \cod{video/out/legendas.srt};
+  \item transcrição do vídeo: \cod{video/out/transcricao.txt} e
+        Apêndice~\ref{ap:transcricao};
+  \item código do vídeo em React/Remotion (\cod{video/}).
+\end{itemize}
+
+% =====================================================================
+\chapter{Conclusão}\label{cap:conclusao}
+
+Este trabalho apresentou a \fmsl{}, uma linguagem de domínio específico em
+português para \emph{plugins} de Minecraft, e o compilador \cod{fmc}, que
+implementa todas as fases estudadas na disciplina. O pré-processador remove
+comentários e espaços respeitando as regras da linguagem e preserva as
+posições originais; o analisador léxico reconhece e classifica todos os
+lexemas e relata vários erros de uma vez; o analisador sintático, descendente
+recursivo, implementa diretamente uma GLC LL(1) de 48 produções e produz uma
+AST; e o analisador semântico verifica dezenove regras com o apoio de uma
+tabela de símbolos com escopos e de um sistema de tipos estático.
+
+O resultado final foi além da validação da entrada: o mesmo programa pode ser
+interpretado sobre um servidor simulado ou traduzido para Java e executado na
+JVM, e a equivalência entre as duas formas de execução é verificada
+automaticamente. A tradução para a JVM, combinada com o adaptador para a API
+do Paper, mostra o caminho para que a linguagem seja usada em servidores
+reais.
+
+Entre as limitações atuais estão a ausência de listas e de outras estruturas
+de dados, o conjunto restrito de eventos e funções nativas e a interrupção do
+analisador sintático no primeiro erro. Como trabalhos futuros, destacam-se a
+recuperação de erros sintáticos por sincronização, a inclusão de listas e
+mapas, a geração direta de \emph{bytecode} e um servidor de linguagem (LSP)
+para editores, aproveitando os diagnósticos já estruturados em JSON.
+
+% =====================================================================
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Referências}
+\setstretch{1.0}
+
+\bibitem[{AHO et~al.}(2008)]{aho} AHO, A. V.; LAM, M. S.; SETHI, R.; ULLMAN, J. D.
+\textbf{Compiladores}: princípios, técnicas e ferramentas. 2. ed. São Paulo:
+Pearson Addison-Wesley, 2008.
+
+\bibitem[{APPEL}(1998)]{appel} APPEL, A. W. \textbf{Modern compiler implementation in C}.
+Cambridge: Cambridge University Press, 1998.
+
+\bibitem[{COOPER; TORCZON}(2014)]{cooper} COOPER, K. D.; TORCZON, L. \textbf{Construindo compiladores}.
+2. ed. Rio de Janeiro: Elsevier, 2014.
+
+\bibitem[{LINDHOLM et~al.}(2023)]{jvmspec} LINDHOLM, T. et al. \textbf{The Java Virtual Machine
+Specification}: Java SE 21 Edition. Oracle, 2023. Disponível em:
+\url{https://docs.oracle.com/javase/specs/jvms/se21/html/}.
+
+\bibitem[{KERNIGHAN; RITCHIE}(1989)]{kr} KERNIGHAN, B. W.; RITCHIE, D. M. \textbf{C}: a linguagem de
+programação padrão ANSI. Rio de Janeiro: Campus, 1989.
+
+\bibitem[{NYSTROM}(2021)]{nystrom} NYSTROM, R. \textbf{Crafting interpreters}. Genever Benning,
+2021. Disponível em: \url{https://craftinginterpreters.com}.
+
+\bibitem[{PAPERMC}(2026)]{paperdocs} PAPERMC. \textbf{Paper documentation}. 2026. Disponível
+em: \url{https://docs.papermc.io}.
+
+\end{thebibliography}
+
+% =====================================================================
+\appendix
+\chapter{Demais programas de exemplo}\label{ap:exemplos}
+
+\lstinputlisting[style=fm,caption={Programa \cod{protecao\_spawn.fm}},label=cod:protecao]{../exemplos/validos/protecao_spawn.fm}
+\lstinputlisting[style=saida,caption={Execução de \cod{protecao\_spawn.fm} no interpretador},label=cod:execprot]{saidas/exec_protecao.txt}
+\lstinputlisting[style=fm,caption={Programa \cod{economia.fm}},label=cod:economia]{../exemplos/validos/economia.fm}
+\lstinputlisting[style=saida,caption={Execução de \cod{economia.fm}},label=cod:exececo]{../testes/esperado/economia.saida}
+
+\chapter{Transcrição do vídeo de apresentação}\label{ap:transcricao}
+
+A seguir está a transcrição completa da apresentação em vídeo, com o instante
+de início de cada fala (minutos:segundos) e o integrante que a apresenta. O
+vídeo segue o roteiro exigido: linguagem e finalidade; pré-processamento e
+analisador léxico; gramática e analisador sintático; regra semântica com
+demonstração de erro semântico; e execução de testes válidos e inválidos.
+
+{\small
+\input{transcricao.tex}
+}
+
+\end{document}

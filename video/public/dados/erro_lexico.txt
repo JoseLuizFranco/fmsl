@@ -1,0 +1,11 @@
+erro léxico [LEX01] exemplos/invalidos/lexico_caracteres_invalidos.fm:5:25: caractere inválido ';'
+     5 | var moedas: inteiro = 10;
+       |                         ^
+  dica: FMSL não usa ';' - cada comando termina sozinho
+erro léxico [LEX01] exemplos/invalidos/lexico_caracteres_invalidos.fm:8:19: caractere inválido '&'
+     8 |     se moedas > 5 && jogador.vida > 10 entao
+       |                   ^
+  dica: em FMSL o 'E' lógico é a palavra 'e'
+erro léxico [LEX01] exemplos/invalidos/lexico_caracteres_invalidos.fm:10:25: caractere inválido '$'
+    10 |         moedas = moedas $ 2
+       |                         ^

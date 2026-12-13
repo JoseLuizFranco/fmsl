@@ -1,0 +1,50 @@
+ 1 <programa>      ::= <cabecalho> <itens> FIM_ARQUIVO
+ 2 <cabecalho>     ::= 'plugin' TEXTO <versao_opc> <autor_opc>
+ 3 <versao_opc>    ::= 'versao' TEXTO | ε
+ 4 <autor_opc>     ::= 'autor' TEXTO | ε
+ 5 <itens>         ::= <item> <itens> | ε
+ 6 <item>          ::= <declaracao> | <funcao> | <evento> | <comando> | <temporizador>
+ 7 <declaracao>    ::= <modificador> IDENT ':' <tipo> '=' <expr>
+ 8 <modificador>   ::= 'var' | 'const'
+ 9 <tipo>          ::= 'inteiro' | 'decimal' | 'texto' | 'logico' | 'Jogador' | 'Bloco'
+10 <funcao>        ::= 'funcao' IDENT '(' <params_opc> ')' <retorno_opc> <bloco> 'fim'
+11 <retorno_opc>   ::= ':' <tipo> | ε
+12 <params_opc>    ::= <param> <params_resto> | ε
+13 <params_resto>  ::= ',' <param> <params_resto> | ε
+14 <param>         ::= IDENT ':' <tipo>
+15 <evento>        ::= 'quando' IDENT <bloco> 'fim'
+16 <comando>       ::= 'comando' TEXTO <cmd_params> <descricao_opc> <permissao_opc> <bloco> 'fim'
+17 <cmd_params>    ::= '(' <params_opc> ')' | ε
+18 <descricao_opc> ::= 'descricao' TEXTO | ε
+19 <permissao_opc> ::= 'permissao' TEXTO | ε
+20 <temporizador>  ::= 'a_cada' <expr> 'segundos' <bloco> 'fim'
+21 <bloco>         ::= <instrucao> <bloco> | ε
+22 <instrucao>     ::= <declaracao> | <se> | <enquanto> | <repita> | <para>
+                     | <retorne> | IDENT <resto_ident>
+23 <resto_ident>   ::= '(' <args_opc> ')' | <acessos> '=' <expr>
+24 <acessos>       ::= '.' IDENT <acessos> | ε
+25 <se>            ::= 'se' <expr> 'entao' <bloco> <senao>
+26 <senao>         ::= 'senao' <senao_resto> | 'fim'
+27 <senao_resto>   ::= <se> | <bloco> 'fim'
+28 <enquanto>      ::= 'enquanto' <expr> 'faca' <bloco> 'fim'
+29 <repita>        ::= 'repita' <expr> 'vezes' <bloco> 'fim'
+30 <para>          ::= 'para' IDENT 'de' <expr> 'ate' <expr> 'faca' <bloco> 'fim'
+31 <retorne>       ::= 'retorne' <expr> | 'retorne'
+32 <expr>          ::= <e> <ou_resto>
+33 <ou_resto>      ::= 'ou' <e> <ou_resto> | ε
+34 <e>             ::= <neg> <e_resto>
+35 <e_resto>       ::= 'e' <neg> <e_resto> | ε
+36 <neg>           ::= 'nao' <neg> | <comparacao>
+37 <comparacao>    ::= <soma> <comp_resto>
+38 <comp_resto>    ::= <op_rel> <soma> | ε
+39 <op_rel>        ::= '==' | '!=' | '<' | '<=' | '>' | '>='
+40 <soma>          ::= <termo> <soma_resto>
+41 <soma_resto>    ::= '+' <termo> <soma_resto> | '-' <termo> <soma_resto> | ε
+42 <termo>         ::= <unario> <termo_resto>
+43 <termo_resto>   ::= ('*' | '/' | '%') <unario> <termo_resto> | ε
+44 <unario>        ::= '-' <unario> | <primario>
+45 <primario>      ::= NUM_INTEIRO | NUM_DECIMAL | TEXTO | 'verdadeiro' | 'falso'
+                     | '(' <expr> ')' | IDENT <chamada_opc> <acessos>
+46 <chamada_opc>   ::= '(' <args_opc> ')' | ε
+47 <args_opc>      ::= <expr> <args_resto> | ε
+48 <args_resto>    ::= ',' <expr> <args_resto> | ε

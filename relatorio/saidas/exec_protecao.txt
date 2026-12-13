@@ -1,0 +1,21 @@
+== Plugin ProtecaoSpawn v2.1 habilitado ==
+>> Steve entrou no servidor
+>> Alex entrou no servidor
+>> Alex recebeu a permissão spawn.construir
+>> Steve quebrou STONE em (10, 64, 10)
+[evento cancelado]
+[para Steve] O spawn é protegido! (raio de 50 blocos)
+>> Alex quebrou STONE em (10, 64, 10)
+>> Steve quebrou DIAMOND_ORE em (120, 12, -340)
+[anúncio] Steve encontrou diamantes em 120, 12, -340!
+>> Steve colocou TNT em (200, 64, 200)
+[evento cancelado]
+[para Steve] TNT não é permitida neste servidor.
+>> Steve executou /bloqueios
+[para Steve] você não tem permissão para usar /bloqueios
+>> Steve recebeu a permissão spawn.admin
+>> Steve executou /bloqueios
+[para Steve] Ações bloqueadas até agora: 1
+>> Steve executou /spawn
+[ação] Steve foi teleportado para (0.5, 64.0, 0.5)
+== Plugin ProtecaoSpawn desabilitado ==

@@ -1,0 +1,7 @@
+[1/4] pré-processamento ... ok (6 linhas úteis)
+[2/4] análise léxica ...... ok (17 tokens)
+erro sintático [SIN01] exemplos/invalidos/sintatico_falta_entao.fm:6:9: esperado 'entao', mas foi encontrado o identificador 'curar'
+     6 |         curar(jogador)
+       |         ^
+  dica: a sintaxe é: se condicao entao ... fim
+[3/4] análise sintática ... FALHOU

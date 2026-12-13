@@ -1,0 +1,64 @@
+# ==========================================================
+#  boas_vindas.fm - plugin de exemplo da FMSL
+#  Recebe jogadores, conta visitas, oferece comandos e
+#  anuncia mensagens periódicas.
+# ==========================================================
+plugin "BoasVindas" versao "1.0" autor "Franco & Magela"
+
+incluir "util/cores.fm"          # constantes de cor compartilhadas
+
+var visitas: inteiro = 0
+const SAUDACAO: texto = "Bem-vindo ao servidor"
+const VIDA_MAXIMA: decimal = 20.0
+
+/* Monta a mensagem de boas-vindas.
+   Funções podem ser chamadas por eventos e comandos. */
+funcao saudar(nome: texto, numero: inteiro): texto
+    retorne VERDE + SAUDACAO + ", " + nome + "! Você é o visitante #" + numero
+fim
+
+quando entrar
+    visitas = visitas + 1
+    enviar(jogador, saudar(jogador.nome, visitas))
+    se visitas == 1 entao
+        anunciar(jogador.nome + " foi o primeiro a chegar hoje!")
+        dar_item(jogador, "DIAMOND", 1)
+    senao se visitas % 10 == 0 entao
+        anunciar("Visita especial número " + visitas + "!")
+    fim
+fim
+
+quando sair
+    escrever(jogador.nome + " saiu. Jogadores restantes: " + (jogadores_online() - 1))
+fim
+
+quando conversar
+    se mensagem == "ajuda" entao
+        enviar(jogador, AMARELO + "Comandos: /curar e /contagem <n>")
+        cancelar_evento()           # a mensagem "ajuda" não aparece no chat
+    fim
+fim
+
+comando "curar" descricao "Restaura toda a sua vida"
+    se jogador.vida < VIDA_MAXIMA entao
+        curar(jogador)
+        tocar_som(jogador, "ENTITY_PLAYER_LEVELUP")
+    senao
+        enviar(jogador, "Sua vida já está cheia.")
+    fim
+fim
+
+comando "contagem" (n: inteiro) descricao "Faz uma contagem regressiva"
+    se n > 10 entao
+        enviar(jogador, VERMELHO + "O máximo é 10.")
+        retorne
+    fim
+    para i de 0 ate n - 1 faca
+        enviar(jogador, "" + (n - i) + "...")
+    fim
+    enviar(jogador, VERDE + "Já!")
+fim
+
+a_cada 60 segundos
+    anunciar("Total de visitas até agora: " + visitas)
+fim

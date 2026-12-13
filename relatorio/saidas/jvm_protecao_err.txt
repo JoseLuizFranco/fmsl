@@ -1,0 +1,5 @@
+Traduzindo "ProtecaoSpawn" para Java (JVM)...
+  gerado: build/java/protecao_spawn/ProtecaoSpawn.java
+  gerado: build/java/protecao_spawn/ProtecaoSpawnPlugin.java
+  gerado: build/java/protecao_spawn/plugin.yml
+  compilado para bytecode: build/java/protecao_spawn/classes/fm/gerado/ProtecaoSpawn.class

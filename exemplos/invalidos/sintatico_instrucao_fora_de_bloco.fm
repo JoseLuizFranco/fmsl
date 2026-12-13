@@ -1,0 +1,4 @@
+# ESPERADO: SIN01
+plugin "ForaDeBloco"
+
+anunciar("Instruções soltas não são permitidas")

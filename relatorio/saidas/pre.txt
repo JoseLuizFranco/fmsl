@@ -1,0 +1,51 @@
+=== Código após o pré-processamento (50 linhas úteis) ===
+  1  [boas_vindas.fm:6]  plugin "BoasVindas" versao "1.0" autor "Franco & Magela"
+  2  [cores.fm:3]  const VERDE: texto = "&a"
+  3  [cores.fm:4]  const AMARELO: texto = "&e"
+  4  [cores.fm:5]  const VERMELHO: texto = "&c"
+  5  [boas_vindas.fm:10]  var visitas: inteiro = 0
+  6  [boas_vindas.fm:11]  const SAUDACAO: texto = "Bem-vindo ao servidor"
+  7  [boas_vindas.fm:12]  const VIDA_MAXIMA: decimal = 20.0
+  8  [boas_vindas.fm:16]  funcao saudar(nome: texto, numero: inteiro): texto
+  9  [boas_vindas.fm:17]  retorne VERDE + SAUDACAO + ", " + nome + "! Você é o visitante #" + numero
+ 10  [boas_vindas.fm:18]  fim
+ 11  [boas_vindas.fm:20]  quando entrar
+ 12  [boas_vindas.fm:21]  visitas = visitas + 1
+ 13  [boas_vindas.fm:22]  enviar(jogador, saudar(jogador.nome, visitas))
+ 14  [boas_vindas.fm:23]  se visitas == 1 entao
+ 15  [boas_vindas.fm:24]  anunciar(jogador.nome + " foi o primeiro a chegar hoje!")
+ 16  [boas_vindas.fm:25]  dar_item(jogador, "DIAMOND", 1)
+ 17  [boas_vindas.fm:26]  senao se visitas % 10 == 0 entao
+ 18  [boas_vindas.fm:27]  anunciar("Visita especial número " + visitas + "!")
+ 19  [boas_vindas.fm:28]  fim
+ 20  [boas_vindas.fm:29]  fim
+ 21  [boas_vindas.fm:31]  quando sair
+ 22  [boas_vindas.fm:32]  escrever(jogador.nome + " saiu. Jogadores restantes: " + (jogadores_online() - 1))
+ 23  [boas_vindas.fm:33]  fim
+ 24  [boas_vindas.fm:35]  quando conversar
+ 25  [boas_vindas.fm:36]  se mensagem == "ajuda" entao
+ 26  [boas_vindas.fm:37]  enviar(jogador, AMARELO + "Comandos: /curar e /contagem <n>")
+ 27  [boas_vindas.fm:38]  cancelar_evento()
+ 28  [boas_vindas.fm:39]  fim
+ 29  [boas_vindas.fm:40]  fim
+ 30  [boas_vindas.fm:42]  comando "curar" descricao "Restaura toda a sua vida"
+ 31  [boas_vindas.fm:43]  se jogador.vida < VIDA_MAXIMA entao
+ 32  [boas_vindas.fm:44]  curar(jogador)
+ 33  [boas_vindas.fm:45]  tocar_som(jogador, "ENTITY_PLAYER_LEVELUP")
+ 34  [boas_vindas.fm:46]  senao
+ 35  [boas_vindas.fm:47]  enviar(jogador, "Sua vida já está cheia.")
+ 36  [boas_vindas.fm:48]  fim
+ 37  [boas_vindas.fm:49]  fim
+ 38  [boas_vindas.fm:51]  comando "contagem" (n: inteiro) descricao "Faz uma contagem regressiva"
+ 39  [boas_vindas.fm:52]  se n > 10 entao
+ 40  [boas_vindas.fm:53]  enviar(jogador, VERMELHO + "O máximo é 10.")
+ 41  [boas_vindas.fm:54]  retorne
+ 42  [boas_vindas.fm:55]  fim
+ 43  [boas_vindas.fm:56]  para i de 0 ate n - 1 faca
+ 44  [boas_vindas.fm:57]  enviar(jogador, "" + (n - i) + "...")
+ 45  [boas_vindas.fm:58]  fim
+ 46  [boas_vindas.fm:59]  enviar(jogador, VERDE + "Já!")
+ 47  [boas_vindas.fm:60]  fim
+ 48  [boas_vindas.fm:62]  a_cada 60 segundos
+ 49  [boas_vindas.fm:63]  anunciar("Total de visitas até agora: " + visitas)
+ 50  [boas_vindas.fm:64]  fim

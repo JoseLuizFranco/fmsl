@@ -1,0 +1,12 @@
+# ESPERADO: LEX01
+# Símbolos que não pertencem ao alfabeto da FMSL.
+plugin "CaracteresInvalidos"
+
+var moedas: inteiro = 10;
+
+quando entrar
+    se moedas > 5 && jogador.vida > 10 entao
+        enviar(jogador, "Você tem @moedas")
+        moedas = moedas $ 2
+    fim
+fim

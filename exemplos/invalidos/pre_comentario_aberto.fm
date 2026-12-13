@@ -1,0 +1,8 @@
+# ESPERADO: PRE01
+# Comentário de bloco que nunca é fechado.
+plugin "ComentarioAberto"
+
+/* este comentário começa aqui...
+quando entrar
+    enviar(jogador, "oi")
+fim

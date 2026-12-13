@@ -1,0 +1,9 @@
+[1/4] pré-processamento ... ok (5 linhas úteis)
+[2/4] análise léxica ...... ok (17 tokens)
+[3/4] análise sintática ... ok (1 globais, 0 funções, 1 eventos, 0 comandos, 0 temporizadores)
+erro semântico [SEM01] exemplos/invalidos/semantico_nao_declarada.fm:8:5: variável 'contdor' não foi declarada
+     8 |     contdor = contador + 1
+       |     ^
+  dica: você quis dizer 'contador'?
+[4/4] análise semântica ... FALHOU
+Programa INVÁLIDO: 1 erro(s).

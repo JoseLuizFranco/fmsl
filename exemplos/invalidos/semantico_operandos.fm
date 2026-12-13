@@ -1,0 +1,7 @@
+# ESPERADO: SEM04
+plugin "Operandos"
+
+quando entrar
+    var ativo: logico = verdadeiro
+    var dobro: inteiro = ativo * 2
+fim

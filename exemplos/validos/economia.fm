@@ -1,0 +1,65 @@
+# ==========================================================
+#  economia.fm - mini economia com banco e níveis
+#  Demonstra: decimal, recursão, enquanto, repita, para,
+#  parâmetros de comando e propriedades graváveis.
+# ==========================================================
+plugin "MiniEconomia" versao "0.3" autor "Franco & Magela"
+
+var saldo_banco: decimal = 1000.0
+var transacoes: inteiro = 0
+const TAXA: decimal = 0.05
+
+funcao fatorial(n: inteiro): inteiro
+    se n <= 1 entao
+        retorne 1
+    fim
+    retorne n * fatorial(n - 1)
+fim
+
+funcao com_taxa(valor: decimal): decimal
+    retorne valor + valor * TAXA
+fim
+
+funcao bonus_por_nivel(nivel: inteiro): inteiro
+    var total: inteiro = 0
+    var i: inteiro = 1
+    enquanto i <= nivel faca
+        total = total + i * 10
+        i = i + 1
+    fim
+    retorne total
+fim
+
+quando entrar
+    jogador.nivel = 3
+    enviar(jogador, "Bônus de boas-vindas: " + bonus_por_nivel(jogador.nivel) + " moedas")
+fim
+
+comando "emprestimo" (valor: decimal) descricao "Pede um empréstimo ao banco"
+    se valor <= 0 entao
+        enviar(jogador, "Valor inválido.")
+    senao se valor > saldo_banco entao
+        enviar(jogador, "O banco só tem " + saldo_banco + " moedas.")
+    senao
+        saldo_banco = saldo_banco - valor
+        transacoes = transacoes + 1
+        enviar(jogador, "Você deverá devolver " + com_taxa(valor) + " moedas.")
+    fim
+fim
+
+comando "fatorial" (n: inteiro) descricao "Calcula n! (demonstração de recursão)"
+    enviar(jogador, n + "! = " + fatorial(n))
+fim
+
+comando "treinar" (quantidade: inteiro) descricao "Treina: ganha níveis e perde vida"
+    repita quantidade vezes
+        jogador.nivel = jogador.nivel + 1
+    fim
+    jogador.vida = jogador.vida - 2.5 * quantidade
+    enviar(jogador, "Nível: " + jogador.nivel + " | vida: " + jogador.vida)
+fim
+
+a_cada 30 segundos
+    saldo_banco = saldo_banco * 1.01
+    escrever("Juros aplicados. Banco: " + saldo_banco + " | transações: " + transacoes)
+fim

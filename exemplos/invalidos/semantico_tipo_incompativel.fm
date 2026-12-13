@@ -1,0 +1,10 @@
+# ESPERADO: SEM03
+# Programa SINTATICAMENTE VÁLIDO (segue a gramática),
+# porém SEMANTICAMENTE INVÁLIDO: 'pontos' é inteiro e recebe um texto.
+plugin "ErroDeTipo"
+
+var pontos: inteiro = 0
+
+quando entrar
+    pontos = "dez"
+fim

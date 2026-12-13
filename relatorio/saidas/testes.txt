@@ -1,0 +1,42 @@
+== 1. Programas válidos: pré-processamento, léxico, sintático e semântico
+  [ok]    exemplos/validos/boas_vindas.fm
+  [ok]    exemplos/validos/economia.fm
+  [ok]    exemplos/validos/ola.fm
+  [ok]    exemplos/validos/protecao_spawn.fm
+== 2. Interpretador: saída comparada com o gabarito (testes/esperado)
+  [ok]    boas_vindas.fm + boas_vindas.cen
+  [ok]    economia.fm + economia.cen
+  [ok]    ola.fm + ola.cen
+  [ok]    protecao_spawn.fm + protecao_spawn.cen
+== 3. Programas inválidos: devem ser rejeitados com o código de erro esperado
+  [ok]    lexico_caracteres_invalidos.fm -> LEX01
+  [ok]    lexico_numero_malformado.fm -> LEX03
+  [ok]    lexico_texto_nao_terminado.fm -> LEX02
+  [ok]    pre_comentario_aberto.fm -> PRE01
+  [ok]    pre_inclusao_inexistente.fm -> PRE02
+  [ok]    semantico_argumentos.fm -> SEM08
+  [ok]    semantico_cancelar_nao_cancelavel.fm -> SEM16
+  [ok]    semantico_condicao.fm -> SEM05
+  [ok]    semantico_constante.fm -> SEM12
+  [ok]    semantico_contexto.fm -> SEM01
+  [ok]    semantico_declaracao_duplicada.fm -> SEM02
+  [ok]    semantico_evento_desconhecido.fm -> SEM09
+  [ok]    semantico_nao_declarada.fm -> SEM01
+  [ok]    semantico_operandos.fm -> SEM04
+  [ok]    semantico_retorno_faltando.fm -> SEM14
+  [ok]    semantico_somente_leitura.fm -> SEM11
+  [ok]    semantico_tipo_incompativel.fm -> SEM03
+  [ok]    semantico_varios_erros.fm -> SEM03 SEM05 SEM06 SEM15
+  [ok]    sintatico_comparacao_como_atribuicao.fm -> SIN01
+  [ok]    sintatico_expressao_incompleta.fm -> SIN01
+  [ok]    sintatico_falta_entao.fm -> SIN01
+  [ok]    sintatico_falta_fim.fm -> SIN01
+  [ok]    sintatico_instrucao_fora_de_bloco.fm -> SIN01
+  [ok]    sintatico_sem_cabecalho.fm -> SIN01
+== 4. Equivalência: interpretador C  x  código Java gerado rodando na JVM
+  [ok]    boas_vindas: saídas idênticas
+  [ok]    economia: saídas idênticas
+  [ok]    ola: saídas idênticas
+  [ok]    protecao_spawn: saídas idênticas
+
+Resultado: 36 testes passaram, 0 falharam.

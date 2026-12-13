@@ -1,0 +1,8 @@
+# ESPERADO: SIN01
+plugin "ComparacaoNoLugarDeAtribuicao"
+
+var visitas: inteiro = 0
+
+quando entrar
+    visitas == visitas + 1
+fim

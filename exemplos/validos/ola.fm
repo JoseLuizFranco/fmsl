@@ -1,0 +1,6 @@
+# O menor plugin FMSL possível: cumprimenta quem entra no servidor.
+plugin "Ola"
+
+quando entrar
+    enviar(jogador, "Olá, " + jogador.nome + "!")
+fim

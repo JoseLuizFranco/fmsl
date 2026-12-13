@@ -1,0 +1,21 @@
+#     LIN:COL   CATEGORIA          TOKEN         LEXEMA
+----- --------- ------------------ ------------- ----------------
+1     2:1       PALAVRA_RESERVADA  PLUGIN        plugin
+2     2:8       LITERAL_TEXTO      TEXTO         "Ola"
+3     4:1       PALAVRA_RESERVADA  QUANDO        quando
+4     4:8       IDENTIFICADOR      IDENT         entrar
+5     5:5       IDENTIFICADOR      IDENT         enviar
+6     5:11      DELIMITADOR        ABRE_PAR      (
+7     5:12      IDENTIFICADOR      IDENT         jogador
+8     5:19      DELIMITADOR        VIRGULA       ,
+9     5:21      LITERAL_TEXTO      TEXTO         "Olá, "
+10    5:29      OP_ARITMETICO      MAIS          +
+11    5:31      IDENTIFICADOR      IDENT         jogador
+12    5:38      DELIMITADOR        PONTO         .
+13    5:39      IDENTIFICADOR      IDENT         nome
+14    5:44      OP_ARITMETICO      MAIS          +
+15    5:46      LITERAL_TEXTO      TEXTO         "!"
+16    5:49      DELIMITADOR        FECHA_PAR     )
+17    6:1       PALAVRA_RESERVADA  FIM           fim
+18    6:4       FIM_ARQUIVO        FIM_ARQUIVO   <fim>
+Total: 18 tokens

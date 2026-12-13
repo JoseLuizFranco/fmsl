@@ -1,0 +1,7 @@
+[1/4] pré-processamento ... ok (5 linhas úteis)
+[2/4] análise léxica ...... ok (17 tokens)
+erro sintático [SIN01] exemplos/invalidos/sintatico_comparacao_como_atribuicao.fm:7:13: esperado '=', mas foi encontrado '=='
+     7 |     visitas == visitas + 1
+       |             ^
+  dica: para ATRIBUIR use '='; '==' serve para COMPARAR
+[3/4] análise sintática ... FALHOU

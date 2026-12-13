@@ -1,0 +1,4 @@
+{"fase":"semantica","codigo":"SEM03","arquivo":"exemplos/invalidos/semantico_varios_erros.fm","linha":5,"coluna":22,"mensagem":"tipo incompatível: 'vidas' é inteiro, mas o valor atribuído é decimal","dica":"conversão implícita de decimal para inteiro não é permitida (perderia a parte fracionária)"}
+{"fase":"semantica","codigo":"SEM15","arquivo":"exemplos/invalidos/semantico_varios_erros.fm","linha":9,"coluna":5,"mensagem":"código inalcançável: esta instrução vem depois de um 'retorne'","dica":"remova as instruções depois de 'retorne'"}
+{"fase":"semantica","codigo":"SEM05","arquivo":"exemplos/invalidos/semantico_varios_erros.fm","linha":13,"coluna":8,"mensagem":"a condição do 'se' deve ser logico, mas é inteiro","dica":"use uma comparação, por exemplo: x > 0"}
+{"fase":"semantica","codigo":"SEM06","arquivo":"exemplos/invalidos/semantico_varios_erros.fm","linha":14,"coluna":9,"mensagem":"função 'envia' não existe","dica":"você quis dizer 'enviar'?"}

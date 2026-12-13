@@ -1,0 +1,5 @@
+[1/4] pré-processamento ... ok (50 linhas úteis)
+[2/4] análise léxica ...... ok (264 tokens)
+[3/4] análise sintática ... ok (6 globais, 1 funções, 3 eventos, 2 comandos, 1 temporizadores)
+[4/4] análise semântica ... ok
+Programa válido: plugin "BoasVindas" pronto para executar ou traduzir.

@@ -1,0 +1,9 @@
+# ESPERADO: SEM01
+# 'contdor' foi digitado errado: a variável nunca foi declarada.
+plugin "NaoDeclarada"
+
+var contador: inteiro = 0
+
+quando entrar
+    contdor = contador + 1
+fim

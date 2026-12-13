@@ -1,0 +1,11 @@
+Programa (plugin "Ola")
+├─ Quando entrar
+│  ├─ Instrucao de chamada
+│  │  ├─ Chamada enviar(2 argumentos)
+│  │  │  ├─ Variavel jogador
+│  │  │  ├─ Binaria '+'
+│  │  │  │  ├─ Binaria '+'
+│  │  │  │  │  ├─ Texto "Olá, "
+│  │  │  │  │  ├─ Propriedade .nome
+│  │  │  │  │  │  ├─ Variavel jogador
+│  │  │  │  ├─ Texto "!"

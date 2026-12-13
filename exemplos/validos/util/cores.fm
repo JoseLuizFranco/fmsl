@@ -1,0 +1,5 @@
+# Constantes de cor do Minecraft (códigos '&').
+# Este arquivo é inserido em outros pela diretiva:  incluir "util/cores.fm"
+const VERDE: texto = "&a"
+const AMARELO: texto = "&e"
+const VERMELHO: texto = "&c"

@@ -1,0 +1,6 @@
+# ESPERADO: SEM11
+plugin "SomenteLeitura"
+
+quando entrar
+    jogador.nome = "Herobrine"
+fim

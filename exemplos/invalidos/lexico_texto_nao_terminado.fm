@@ -1,0 +1,6 @@
+# ESPERADO: LEX02
+plugin "TextoAberto"
+
+quando entrar
+    enviar(jogador, "Bem-vindo ao servidor)
+fim

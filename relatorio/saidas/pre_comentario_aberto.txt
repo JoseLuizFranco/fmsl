@@ -1,0 +1,5 @@
+erro de pré-processamento [PRE01] exemplos/invalidos/pre_comentario_aberto.fm:5:1: comentário de bloco '/*' não foi fechado
+     5 | /* este comentário começa aqui...
+       | ^
+  dica: feche o comentário de bloco com '*/'
+[1/4] pré-processamento ... FALHOU (1 linhas úteis)

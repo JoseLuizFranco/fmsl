@@ -1,0 +1,8 @@
+# ESPERADO: SIN01
+plugin "FaltaEntao"
+
+quando entrar
+    se jogador.vida < 10
+        curar(jogador)
+    fim
+fim

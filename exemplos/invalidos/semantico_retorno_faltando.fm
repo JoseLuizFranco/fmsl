@@ -1,0 +1,10 @@
+# ESPERADO: SEM14
+plugin "RetornoFaltando"
+
+funcao classificar(pontos: inteiro): texto
+    se pontos > 100 entao
+        retorne "ouro"
+    senao se pontos > 50 entao
+        retorne "prata"
+    fim
+fim

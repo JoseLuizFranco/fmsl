@@ -1,0 +1,6 @@
+# ESPERADO: SEM08
+plugin "Argumentos"
+
+quando entrar
+    dar_item(jogador, 64, "DIAMOND")
+fim

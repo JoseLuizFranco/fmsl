@@ -1,0 +1,21 @@
+[1/4] pré-processamento ... ok (11 linhas úteis)
+[2/4] análise léxica ...... ok (35 tokens)
+[3/4] análise sintática ... ok (1 globais, 1 funções, 1 eventos, 0 comandos, 0 temporizadores)
+erro semântico [SEM03] exemplos/invalidos/semantico_varios_erros.fm:5:22: tipo incompatível: 'vidas' é inteiro, mas o valor atribuído é decimal
+     5 | var vidas: inteiro = 2.5
+       |                      ^
+  dica: conversão implícita de decimal para inteiro não é permitida (perderia a parte fracionária)
+erro semântico [SEM15] exemplos/invalidos/semantico_varios_erros.fm:9:5: código inalcançável: esta instrução vem depois de um 'retorne'
+     9 |     escrever("nunca executa")
+       |     ^
+  dica: remova as instruções depois de 'retorne'
+erro semântico [SEM05] exemplos/invalidos/semantico_varios_erros.fm:13:8: a condição do 'se' deve ser logico, mas é inteiro
+    13 |     se vidas entao
+       |        ^
+  dica: use uma comparação, por exemplo: x > 0
+erro semântico [SEM06] exemplos/invalidos/semantico_varios_erros.fm:14:9: função 'envia' não existe
+    14 |         envia(jogador, "oi")
+       |         ^
+  dica: você quis dizer 'enviar'?
+[4/4] análise semântica ... FALHOU
+Programa INVÁLIDO: 4 erro(s).

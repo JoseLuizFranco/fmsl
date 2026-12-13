@@ -1,0 +1,4 @@
+# ESPERADO: SIN01
+plugin "ExpressaoIncompleta"
+
+var total: inteiro = 5 + * 2

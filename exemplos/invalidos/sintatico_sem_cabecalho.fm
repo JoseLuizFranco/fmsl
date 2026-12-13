@@ -1,0 +1,4 @@
+# ESPERADO: SIN01
+quando entrar
+    enviar(jogador, "falta a linha plugin \"Nome\"")
+fim

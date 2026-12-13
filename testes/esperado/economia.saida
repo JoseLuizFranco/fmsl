@@ -1,0 +1,21 @@
+== Plugin MiniEconomia v0.3 habilitado ==
+>> Steve entrou no servidor
+[ação] nível de Steve definido para 3
+[para Steve] Bônus de boas-vindas: 60 moedas
+>> Steve executou /emprestimo 250.5
+[para Steve] Você deverá devolver 263.02 moedas.
+>> Steve executou /emprestimo 5000
+[para Steve] O banco só tem 749.5 moedas.
+>> Steve executou /emprestimo -3
+[para Steve] Valor inválido.
+>> Steve executou /fatorial 10
+[para Steve] 10! = 3628800
+>> Steve executou /treinar 2
+[ação] nível de Steve definido para 4
+[ação] nível de Steve definido para 5
+[ação] vida de Steve definida para 15.0
+[para Steve] Nível: 5 | vida: 15.0
+>> passam 60 segundos
+[console] Juros aplicados. Banco: 757.0 | transações: 1
+[console] Juros aplicados. Banco: 764.56 | transações: 1
+== Plugin MiniEconomia desabilitado ==

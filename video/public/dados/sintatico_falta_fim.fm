@@ -1,0 +1,13 @@
+# ESPERADO: SIN01
+# O 'se' não foi fechado: o 'fim' da linha 9 fecha o 'se',
+# e o 'quando' fica sem o seu 'fim'.
+plugin "FaltaFim"
+
+quando entrar
+    se jogador.vida < 10 entao
+        curar(jogador)
+fim
+
+comando "oi"
+    enviar(jogador, "oi")
+fim

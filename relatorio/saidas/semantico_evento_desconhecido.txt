@@ -1,0 +1,9 @@
+[1/4] pré-processamento ... ok (4 linhas úteis)
+[2/4] análise léxica ...... ok (12 tokens)
+[3/4] análise sintática ... ok (0 globais, 0 funções, 1 eventos, 0 comandos, 0 temporizadores)
+erro semântico [SEM09] exemplos/invalidos/semantico_evento_desconhecido.fm:4:8: evento desconhecido 'entra'
+     4 | quando entra
+       |        ^
+  dica: você quis dizer 'entrar'?
+[4/4] análise semântica ... FALHOU
+Programa INVÁLIDO: 1 erro(s).

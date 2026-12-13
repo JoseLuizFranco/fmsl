@@ -1,0 +1,9 @@
+[1/4] pré-processamento ... ok (5 linhas úteis)
+[2/4] análise léxica ...... ok (15 tokens)
+[3/4] análise sintática ... ok (1 globais, 0 funções, 1 eventos, 0 comandos, 0 temporizadores)
+erro semântico [SEM03] exemplos/invalidos/semantico_tipo_incompativel.fm:9:14: tipo incompatível: 'pontos' é inteiro, mas o valor atribuído é texto
+     9 |     pontos = "dez"
+       |              ^
+  dica: texto não vira número automaticamente
+[4/4] análise semântica ... FALHOU
+Programa INVÁLIDO: 1 erro(s).

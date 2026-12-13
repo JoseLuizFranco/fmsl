@@ -1,0 +1,5 @@
+# ESPERADO: LEX03
+plugin "NumeroMalformado"
+
+const PI: decimal = 3.14.15
+var 2vidas: inteiro = 2

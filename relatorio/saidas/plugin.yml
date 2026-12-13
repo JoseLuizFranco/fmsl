@@ -1,0 +1,14 @@
+# Gerado pelo fmc a partir do código FMSL
+name: BoasVindas
+version: "1.0"
+main: fm.gerado.BoasVindasPlugin
+api-version: "1.21"
+author: "Franco & Magela"
+description: "Plugin escrito em FMSL (Franco-Magela Scripting Language)"
+commands:
+  curar:
+    description: "Restaura toda a sua vida"
+    usage: "/curar"
+  contagem:
+    description: "Faz uma contagem regressiva"
+    usage: "/contagem <n>"

@@ -1,0 +1,8 @@
+# ESPERADO: SEM05
+plugin "CondicaoNaoLogica"
+
+quando entrar
+    se jogador.nome entao
+        enviar(jogador, "oi")
+    fim
+fim

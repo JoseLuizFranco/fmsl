@@ -1,0 +1,6 @@
+# ESPERADO: SEM09
+plugin "EventoDesconhecido"
+
+quando entra
+    enviar(jogador, "oi")
+fim

@@ -1,0 +1,6 @@
+# ESPERADO: SEM16
+plugin "CancelarEntrada"
+
+quando entrar
+    cancelar_evento()
+fim

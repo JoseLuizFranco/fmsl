@@ -1,0 +1,41 @@
+# ==========================================================
+#  protecao_spawn.fm - protege a área inicial do servidor
+#  Demonstra: eventos canceláveis, permissões, funções logico
+# ==========================================================
+plugin "ProtecaoSpawn" versao "2.1" autor "Gabriel Magela"
+
+const RAIO: inteiro = 50
+var bloqueios: inteiro = 0
+
+funcao dentro_do_spawn(x: inteiro, z: inteiro): logico
+    retorne x >= -RAIO e x <= RAIO e z >= -RAIO e z <= RAIO
+fim
+
+funcao pode_construir(j: Jogador): logico
+    retorne tem_permissao(j, "spawn.construir")
+fim
+
+quando quebrar_bloco
+    se dentro_do_spawn(bloco.x, bloco.z) e nao pode_construir(jogador) entao
+        cancelar_evento()
+        bloqueios = bloqueios + 1
+        enviar(jogador, "&cO spawn é protegido! (raio de " + RAIO + " blocos)")
+    senao se bloco.tipo == "DIAMOND_ORE" entao
+        anunciar(jogador.nome + " encontrou diamantes em " + bloco.x + ", " + bloco.y + ", " + bloco.z + "!")
+    fim
+fim
+
+quando colocar_bloco
+    se bloco.tipo == "TNT" entao
+        cancelar_evento()
+        enviar(jogador, "&cTNT não é permitida neste servidor.")
+    fim
+fim
+
+comando "spawn" descricao "Teleporta para o spawn"
+    teleportar(jogador, 0.5, 64, 0.5)
+fim
+
+comando "bloqueios" descricao "Mostra quantas ações foram bloqueadas" permissao "spawn.admin"
+    enviar(jogador, "Ações bloqueadas até agora: " + bloqueios)
+fim

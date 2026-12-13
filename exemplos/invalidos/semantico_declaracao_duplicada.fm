@@ -1,0 +1,7 @@
+# ESPERADO: SEM02
+plugin "Duplicada"
+
+quando entrar
+    var vidas: inteiro = 3
+    var vidas: inteiro = 5
+fim
