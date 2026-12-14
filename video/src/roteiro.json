@@ -12,32 +12,32 @@
      "texto": "Olá. Somos José Luiz Albino Caetano Franco e Gabriel Magela, e este é o trabalho final da disciplina de Compiladores da PUC Goiás. Vamos apresentar a FMSL, a Franco-Magela Scripting Language, e o compilador que construímos para ela, escrito em C.",
      "audio": "audio/abertura_0.wav",
      "inicio": 1.0,
-     "duracao": 15.851,
+     "duracao": 16.48,
      "legendas": [
       {
        "texto": "Olá. Somos José Luiz Albino Caetano Franco e Gabriel Magela, e este é o trabalho final da",
        "inicio": 1.0,
-       "fim": 6.806
+       "fim": 7.036
       },
       {
        "texto": "disciplina de Compiladores da PUC Goiás.",
-       "inicio": 6.806,
-       "fim": 9.415
+       "inicio": 7.036,
+       "fim": 9.749
       },
       {
        "texto": "Vamos apresentar a FMSL, a Franco-Magela Scripting Language, e o compilador que",
-       "inicio": 9.415,
-       "fim": 14.568
+       "inicio": 9.749,
+       "fim": 15.106
       },
       {
        "texto": "construímos para ela, escrito em C.",
-       "inicio": 14.568,
-       "fim": 16.851
+       "inicio": 15.106,
+       "fim": 17.48
       }
      ]
     }
    ],
-   "duracao": 18.451
+   "duracao": 19.08
   },
   {
    "id": "finalidade",
@@ -59,32 +59,32 @@
      "texto": "A FMSL é uma linguagem de domínio específico, com sintaxe em português, para escrever plugins de servidores Minecraft baseados na plataforma Paper. Hoje, um plugin exige Java, orientação a objetos, anotações e arquivos de configuração, o que afasta iniciantes. Na FMSL, um plugin completo cabe em poucas linhas.",
      "audio": "audio/finalidade_0.wav",
      "inicio": 1.0,
-     "duracao": 22.341,
+     "duracao": 19.0,
      "legendas": [
       {
        "texto": "A FMSL é uma linguagem de domínio específico, com sintaxe em português, para",
        "inicio": 1.0,
-       "fim": 6.531
+       "fim": 5.704
       },
       {
        "texto": "escrever plugins de servidores Minecraft baseados na plataforma Paper.",
-       "inicio": 6.531,
-       "fim": 11.625
+       "inicio": 5.704,
+       "fim": 10.036
       },
       {
        "texto": "Hoje, um plugin exige Java, orientação a objetos, anotações e arquivos de",
-       "inicio": 11.625,
-       "fim": 16.937
+       "inicio": 10.036,
+       "fim": 14.554
       },
       {
        "texto": "configuração, o que afasta iniciantes.",
-       "inicio": 16.937,
-       "fim": 19.702
+       "inicio": 14.554,
+       "fim": 16.906
       },
       {
        "texto": "Na FMSL, um plugin completo cabe em poucas linhas.",
-       "inicio": 19.702,
-       "fim": 23.341
+       "inicio": 16.906,
+       "fim": 20.0
       }
      ]
     },
@@ -93,28 +93,28 @@
      "nome": "Gabriel Magela",
      "texto": "Ela também foi pensada para ser gerada por modelos de linguagem: existe uma única forma de escrever cada construção, os tipos são explícitos, e os erros têm códigos estáveis, dicas de correção e saída em JSON.",
      "audio": "audio/finalidade_1.wav",
-     "inicio": 24.141,
-     "duracao": 12.992,
+     "inicio": 20.8,
+     "duracao": 12.68,
      "legendas": [
       {
        "texto": "Ela também foi pensada para ser gerada por modelos de linguagem:",
-       "inicio": 24.141,
-       "fim": 28.158
+       "inicio": 20.8,
+       "fim": 24.72
       },
       {
        "texto": "existe uma única forma de escrever cada construção, os tipos são explícitos, e os",
-       "inicio": 28.158,
-       "fim": 33.241
+       "inicio": 24.72,
+       "fim": 29.682
       },
       {
        "texto": "erros têm códigos estáveis, dicas de correção e saída em JSON.",
-       "inicio": 33.241,
-       "fim": 37.133
+       "inicio": 29.682,
+       "fim": 33.48
       }
      ]
     }
    ],
-   "duracao": 38.733
+   "duracao": 35.08
   },
   {
    "id": "exemplo1",
@@ -157,27 +157,27 @@
      "texto": "Este é o nosso exemplo principal. A primeira linha declara o plugin, com versão e autor. Em seguida, a diretiva incluir traz constantes de cor de outro arquivo. Depois vêm as variáveis globais, sempre com tipo explícito, e uma função que monta a saudação.",
      "audio": "audio/exemplo1_0.wav",
      "inicio": 1.0,
-     "duracao": 15.365,
+     "duracao": 18.2,
      "legendas": [
       {
        "texto": "Este é o nosso exemplo principal.",
        "inicio": 1.0,
-       "fim": 3.012
+       "fim": 3.383
       },
       {
        "texto": "A primeira linha declara o plugin, com versão e autor.",
-       "inicio": 3.012,
-       "fim": 6.305
+       "inicio": 3.383,
+       "fim": 7.283
       },
       {
        "texto": "Em seguida, a diretiva incluir traz constantes de cor de outro arquivo.",
-       "inicio": 6.305,
-       "fim": 10.634
+       "inicio": 7.283,
+       "fim": 12.411
       },
       {
        "texto": "Depois vêm as variáveis globais, sempre com tipo explícito, e uma função que monta a saudação.",
-       "inicio": 10.634,
-       "fim": 16.365
+       "inicio": 12.411,
+       "fim": 19.2
       }
      ]
     },
@@ -186,33 +186,33 @@
      "nome": "José Luiz",
      "texto": "O bloco quando entrar trata o evento de entrada de um jogador, e a variável de contexto jogador fica disponível automaticamente. Usamos se, senão se, e funções nativas como enviar, anunciar e dar_item. Todo bloco termina com a palavra fim.",
      "audio": "audio/exemplo1_1.wav",
-     "inicio": 17.165,
-     "duracao": 14.191,
+     "inicio": 20.0,
+     "duracao": 19.26,
      "legendas": [
       {
        "texto": "O bloco quando entrar trata o evento de entrada de um jogador, e a variável de",
-       "inicio": 17.165,
-       "fim": 21.855
+       "inicio": 20.0,
+       "fim": 26.366
       },
       {
        "texto": "contexto jogador fica disponível automaticamente.",
-       "inicio": 21.855,
-       "fim": 24.802
+       "inicio": 26.366,
+       "fim": 30.364
       },
       {
        "texto": "Usamos se, senão se, e funções nativas como enviar, anunciar e dar_item.",
-       "inicio": 24.802,
-       "fim": 29.131
+       "inicio": 30.364,
+       "fim": 36.24
       },
       {
        "texto": "Todo bloco termina com a palavra fim.",
-       "inicio": 29.131,
-       "fim": 31.356
+       "inicio": 36.24,
+       "fim": 39.26
       }
      ]
     }
    ],
-   "duracao": 32.956
+   "duracao": 40.86
   },
   {
    "id": "exemplo2",
@@ -243,27 +243,27 @@
      "texto": "Os comandos digitados pelos jogadores são declarados com a palavra comando e podem receber parâmetros tipados, como o n inteiro da contagem regressiva, que usa um laço para. Já o bloco a_cada 60 segundos define uma tarefa periódica.",
      "audio": "audio/exemplo2_0.wav",
      "inicio": 1.0,
-     "duracao": 14.143,
+     "duracao": 18.32,
      "legendas": [
       {
        "texto": "Os comandos digitados pelos jogadores são declarados com a palavra comando e podem",
        "inicio": 1.0,
-       "fim": 6.042
+       "fim": 7.531
       },
       {
        "texto": "receber parâmetros tipados, como o n inteiro da contagem regressiva, que usa um laço para.",
-       "inicio": 6.042,
-       "fim": 11.576
+       "inicio": 7.531,
+       "fim": 14.7
       },
       {
        "texto": "Já o bloco a_cada 60 segundos define uma tarefa periódica.",
-       "inicio": 11.576,
-       "fim": 15.143
+       "inicio": 14.7,
+       "fim": 19.32
       }
      ]
     }
    ],
-   "duracao": 16.743
+   "duracao": 20.92
   },
   {
    "id": "arquitetura",
@@ -277,32 +277,32 @@
      "texto": "O compilador fmc é organizado em fases, cada uma em um módulo C. O pré-processador limpa o código; o analisador léxico produz tokens; o analisador sintático constrói a árvore sintática abstrata; e o analisador semântico verifica tipos e escopos e anota a árvore.",
      "audio": "audio/arquitetura_0.wav",
      "inicio": 1.0,
-     "duracao": 18.612,
+     "duracao": 17.64,
      "legendas": [
       {
        "texto": "O compilador fmc é organizado em fases, cada uma em um módulo C.",
        "inicio": 1.0,
-       "fim": 5.617
+       "fim": 5.376
       },
       {
        "texto": "O pré-processador limpa o código;",
-       "inicio": 5.617,
-       "fim": 7.998
+       "inicio": 5.376,
+       "fim": 7.632
       },
       {
        "texto": "o analisador léxico produz tokens;",
-       "inicio": 7.998,
-       "fim": 10.451
+       "inicio": 7.632,
+       "fim": 9.957
       },
       {
        "texto": "o analisador sintático constrói a árvore sintática abstrata;",
-       "inicio": 10.451,
-       "fim": 14.779
+       "inicio": 9.957,
+       "fim": 14.059
       },
       {
        "texto": "e o analisador semântico verifica tipos e escopos e anota a árvore.",
-       "inicio": 14.779,
-       "fim": 19.612
+       "inicio": 14.059,
+       "fim": 18.64
       }
      ]
     },
@@ -311,33 +311,33 @@
      "nome": "Gabriel Magela",
      "texto": "A partir daí há dois resultados finais: um interpretador, que executa o plugin em um servidor simulado, e um gerador de código Java, que leva o programa para a máquina virtual Java. Cada fase só é executada se a anterior não encontrou erros.",
      "audio": "audio/arquitetura_1.wav",
-     "inicio": 20.412,
-     "duracao": 15.222,
+     "inicio": 19.44,
+     "duracao": 13.34,
      "legendas": [
       {
        "texto": "A partir daí há dois resultados finais:",
-       "inicio": 20.412,
-       "fim": 22.907
+       "inicio": 19.44,
+       "fim": 21.626
       },
       {
        "texto": "um interpretador, que executa o plugin em um servidor simulado, e um gerador de",
-       "inicio": 22.907,
-       "fim": 27.96
+       "inicio": 21.626,
+       "fim": 26.054
       },
       {
        "texto": "código Java, que leva o programa para a máquina virtual Java.",
-       "inicio": 27.96,
-       "fim": 31.861
+       "inicio": 26.054,
+       "fim": 29.473
       },
       {
        "texto": "Cada fase só é executada se a anterior não encontrou erros.",
-       "inicio": 31.861,
-       "fim": 35.635
+       "inicio": 29.473,
+       "fim": 32.78
       }
      ]
     }
    ],
-   "duracao": 37.235
+   "duracao": 34.38
   },
   {
    "id": "pre",
@@ -361,37 +361,37 @@
      "texto": "O passo um é o pré-processamento, no arquivo preproc.c. Ele é um autômato de três estados: normal, dentro de texto e dentro de comentário. No estado normal, o caractere cerquilha descarta o resto da linha, e barra asterisco abre um comentário de bloco. Dentro de aspas nada disso vale, então uma cerquilha em uma mensagem é preservada.",
      "audio": "audio/pre_0.wav",
      "inicio": 1.0,
-     "duracao": 20.264,
+     "duracao": 27.96,
      "legendas": [
       {
        "texto": "O passo um é o pré-processamento, no arquivo preproc.c.",
        "inicio": 1.0,
-       "fim": 4.377
+       "fim": 5.66
       },
       {
        "texto": "Ele é um autômato de três estados:",
-       "inicio": 4.377,
-       "fim": 6.465
+       "inicio": 5.66,
+       "fim": 8.541
       },
       {
        "texto": "normal, dentro de texto e dentro de comentário.",
-       "inicio": 6.465,
-       "fim": 9.351
+       "inicio": 8.541,
+       "fim": 12.523
       },
       {
        "texto": "No estado normal, o caractere cerquilha descarta o resto da linha, e barra asterisco",
-       "inicio": 9.351,
-       "fim": 14.51
+       "inicio": 12.523,
+       "fim": 19.64
       },
       {
        "texto": "abre um comentário de bloco.",
-       "inicio": 14.51,
-       "fim": 16.229
+       "inicio": 19.64,
+       "fim": 22.012
       },
       {
        "texto": "Dentro de aspas nada disso vale, então uma cerquilha em uma mensagem é preservada.",
-       "inicio": 16.229,
-       "fim": 21.264
+       "inicio": 22.012,
+       "fim": 28.96
       }
      ]
     },
@@ -400,38 +400,38 @@
      "nome": "José Luiz",
      "texto": "Espaços repetidos viram um só, linhas vazias são removidas e a diretiva incluir insere outro arquivo. O ponto mais importante é o mapa de posições: para cada caractere limpo guardamos o arquivo, a linha e a coluna originais. Na saída do modo --pre, cada linha indica sua origem, inclusive as que vieram do arquivo cores.fm.",
      "audio": "audio/pre_1.wav",
-     "inicio": 22.064,
-     "duracao": 20.147,
+     "inicio": 29.76,
+     "duracao": 25.4,
      "legendas": [
       {
        "texto": "Espaços repetidos viram um só, linhas vazias são removidas e a diretiva incluir",
-       "inicio": 22.064,
-       "fim": 27.054
+       "inicio": 29.76,
+       "fim": 36.05
       },
       {
        "texto": "insere outro arquivo.",
-       "inicio": 27.054,
-       "fim": 28.38
+       "inicio": 36.05,
+       "fim": 37.722
       },
       {
        "texto": "O ponto mais importante é o mapa de posições:",
-       "inicio": 28.38,
-       "fim": 31.222
+       "inicio": 37.722,
+       "fim": 41.305
       },
       {
        "texto": "para cada caractere limpo guardamos o arquivo, a linha e a coluna originais.",
-       "inicio": 31.222,
-       "fim": 36.022
+       "inicio": 41.305,
+       "fim": 47.357
       },
       {
        "texto": "Na saída do modo --pre, cada linha indica sua origem, inclusive as que vieram do arquivo cores.fm.",
-       "inicio": 36.022,
-       "fim": 42.211
+       "inicio": 47.357,
+       "fim": 55.16
       }
      ]
     }
    ],
-   "duracao": 43.811
+   "duracao": 56.76
   },
   {
    "id": "lexico",
@@ -455,32 +455,32 @@
      "texto": "O passo dois é o analisador léxico. O laço principal funciona como um autômato finito: o primeiro caractere decide o ramo. Letra leva a identificador ou palavra reservada, dígito leva a número, aspas levam a texto, e os demais símbolos a operadores e delimitadores.",
      "audio": "audio/lexico_0.wav",
      "inicio": 1.0,
-     "duracao": 17.36,
+     "duracao": 17.34,
      "legendas": [
       {
        "texto": "O passo dois é o analisador léxico.",
        "inicio": 1.0,
-       "fim": 3.328
+       "fim": 3.325
       },
       {
        "texto": "O laço principal funciona como um autômato finito:",
-       "inicio": 3.328,
-       "fim": 6.654
+       "inicio": 3.325,
+       "fim": 6.647
       },
       {
        "texto": "o primeiro caractere decide o ramo.",
-       "inicio": 6.654,
-       "fim": 8.982
+       "inicio": 6.647,
+       "fim": 8.972
       },
       {
        "texto": "Letra leva a identificador ou palavra reservada, dígito leva a número, aspas levam a",
-       "inicio": 8.982,
-       "fim": 14.569
+       "inicio": 8.972,
+       "fim": 14.553
       },
       {
        "texto": "texto, e os demais símbolos a operadores e delimitadores.",
-       "inicio": 14.569,
-       "fim": 18.36
+       "inicio": 14.553,
+       "fim": 18.34
       }
      ]
     },
@@ -489,38 +489,38 @@
      "nome": "Gabriel Magela",
      "texto": "Aplicamos a regra do maior casamento: menor ou igual é um único token. Depois de ler um identificador, consultamos a tabela de palavras reservadas, que também aceita as formas com acento, como então e função. À direita está a lista de tokens do programa ola.fm, com linha, coluna, categoria, token e lexema.",
      "audio": "audio/lexico_1.wav",
-     "inicio": 19.16,
-     "duracao": 21.61,
+     "inicio": 19.14,
+     "duracao": 19.96,
      "legendas": [
       {
        "texto": "Aplicamos a regra do maior casamento:",
-       "inicio": 19.16,
-       "fim": 21.799
+       "inicio": 19.14,
+       "fim": 21.577
       },
       {
        "texto": "menor ou igual é um único token.",
-       "inicio": 21.799,
-       "fim": 24.081
+       "inicio": 21.577,
+       "fim": 23.685
       },
       {
        "texto": "Depois de ler um identificador, consultamos a tabela de palavras reservadas, que",
-       "inicio": 24.081,
-       "fim": 29.787
+       "inicio": 23.685,
+       "fim": 28.955
       },
       {
        "texto": "também aceita as formas com acento, como então e função.",
-       "inicio": 29.787,
-       "fim": 33.781
+       "inicio": 28.955,
+       "fim": 32.644
       },
       {
        "texto": "À direita está a lista de tokens do programa ola.fm, com linha, coluna, categoria, token e lexema.",
-       "inicio": 33.781,
-       "fim": 40.77
+       "inicio": 32.644,
+       "fim": 39.1
       }
      ]
     }
    ],
-   "duracao": 42.37
+   "duracao": 40.7
   },
   {
    "id": "lexico_erros",
@@ -537,37 +537,37 @@
      "texto": "Os erros léxicos não interrompem a análise na primeira ocorrência: todos são relatados. Ponto e vírgula, e comercial duplo e cifrão são caracteres inválidos na FMSL, e cada mensagem traz a posição exata, o trecho da linha com um marcador e uma dica de correção. A arroba dentro do texto não gera erro, porque está entre aspas.",
      "audio": "audio/lexico_erros_0.wav",
      "inicio": 1.0,
-     "duracao": 21.842,
+     "duracao": 22.76,
      "legendas": [
       {
        "texto": "Os erros léxicos não interrompem a análise na primeira ocorrência:",
        "inicio": 1.0,
-       "fim": 5.477
+       "fim": 5.665
       },
       {
        "texto": "todos são relatados.",
-       "inicio": 5.477,
-       "fim": 6.834
+       "inicio": 5.665,
+       "fim": 7.079
       },
       {
        "texto": "Ponto e vírgula, e comercial duplo e cifrão são caracteres inválidos na FMSL, e cada",
-       "inicio": 6.834,
-       "fim": 12.531
+       "inicio": 7.079,
+       "fim": 13.016
       },
       {
        "texto": "mensagem traz a posição exata, o trecho da linha com um marcador e uma dica de correção.",
-       "inicio": 12.531,
-       "fim": 18.501
+       "inicio": 13.016,
+       "fim": 19.236
       },
       {
        "texto": "A arroba dentro do texto não gera erro, porque está entre aspas.",
-       "inicio": 18.501,
-       "fim": 22.842
+       "inicio": 19.236,
+       "fim": 23.76
       }
      ]
     }
    ],
-   "duracao": 24.442
+   "duracao": 25.36
   },
   {
    "id": "glc",
@@ -582,32 +582,32 @@
      "texto": "O passo três começa pela gramática livre de contexto, com 48 produções. Ela não tem recursão à esquerda: listas e operadores usam produções de resto, recursivas à direita. A precedência dos operadores é definida pelos níveis: ou, e, não, comparação, soma, termo, unário e primário.",
      "audio": "audio/glc_0.wav",
      "inicio": 1.0,
-     "duracao": 18.765,
+     "duracao": 21.34,
      "legendas": [
       {
        "texto": "O passo três começa pela gramática livre de contexto, com 48 produções.",
        "inicio": 1.0,
-       "fim": 5.81
+       "fim": 6.47
       },
       {
        "texto": "Ela não tem recursão à esquerda:",
-       "inicio": 5.81,
-       "fim": 7.978
+       "inicio": 6.47,
+       "fim": 8.935
       },
       {
        "texto": "listas e operadores usam produções de resto, recursivas à direita.",
-       "inicio": 7.978,
-       "fim": 12.449
+       "inicio": 8.935,
+       "fim": 14.02
       },
       {
        "texto": "A precedência dos operadores é definida pelos níveis:",
-       "inicio": 12.449,
-       "fim": 16.039
+       "inicio": 14.02,
+       "fim": 18.103
       },
       {
        "texto": "ou, e, não, comparação, soma, termo, unário e primário.",
-       "inicio": 16.039,
-       "fim": 19.765
+       "inicio": 18.103,
+       "fim": 22.34
       }
      ]
     },
@@ -616,28 +616,28 @@
      "nome": "José Luiz",
      "texto": "A instrução que começa por identificador foi fatorada à esquerda: o próximo token decide entre chamada e atribuição. Como os conjuntos FIRST das alternativas são disjuntos, a gramática é LL(1).",
      "audio": "audio/glc_1.wav",
-     "inicio": 20.565,
-     "duracao": 11.681,
+     "inicio": 23.14,
+     "duracao": 14.94,
      "legendas": [
       {
        "texto": "A instrução que começa por identificador foi fatorada à esquerda:",
-       "inicio": 20.565,
-       "fim": 24.54
+       "inicio": 23.14,
+       "fim": 28.224
       },
       {
        "texto": "o próximo token decide entre chamada e atribuição.",
-       "inicio": 24.54,
-       "fim": 27.598
+       "inicio": 28.224,
+       "fim": 32.135
       },
       {
        "texto": "Como os conjuntos FIRST das alternativas são disjuntos, a gramática é LL(1).",
-       "inicio": 27.598,
-       "fim": 32.246
+       "inicio": 32.135,
+       "fim": 38.08
       }
      ]
     }
    ],
-   "duracao": 33.846
+   "duracao": 39.68
   },
   {
    "id": "parser",
@@ -662,42 +662,42 @@
      "texto": "O analisador sintático é descendente recursivo: cada não terminal virou uma função C. Na função soma, a recursão à direita da produção soma_resto virou um laço while, que constrói a árvore com associatividade à esquerda. A função se implementa o se, o senão e o senão se, em que o se encadeado reaproveita o fim do se externo.",
      "audio": "audio/parser_0.wav",
      "inicio": 1.0,
-     "duracao": 18.753,
+     "duracao": 25.59,
      "legendas": [
       {
        "texto": "O analisador sintático é descendente recursivo:",
        "inicio": 1.0,
-       "fim": 3.746
+       "fim": 4.747
       },
       {
        "texto": "cada não terminal virou uma função C.",
-       "inicio": 3.746,
-       "fim": 5.907
+       "inicio": 4.747,
+       "fim": 7.696
       },
       {
        "texto": "Na função soma, a recursão à direita da produção soma_resto virou um laço while, que",
-       "inicio": 5.907,
-       "fim": 10.815
+       "inicio": 7.696,
+       "fim": 14.393
       },
       {
        "texto": "constrói a árvore com associatividade à esquerda.",
-       "inicio": 10.815,
-       "fim": 13.678
+       "inicio": 14.393,
+       "fim": 18.299
       },
       {
        "texto": "A função se implementa o se, o senão e o senão se, em que o se encadeado reaproveita",
-       "inicio": 13.678,
-       "fim": 18.585
+       "inicio": 18.299,
+       "fim": 24.996
       },
       {
        "texto": "o fim do se externo.",
-       "inicio": 18.585,
-       "fim": 19.753
+       "inicio": 24.996,
+       "fim": 26.59
       }
      ]
     }
    ],
-   "duracao": 21.353
+   "duracao": 28.19
   },
   {
    "id": "ast",
@@ -714,27 +714,27 @@
      "texto": "O resultado é a árvore sintática abstrata, que podemos imprimir com o modo --ast. Veja que a concatenação do texto Olá com o nome do jogador e com a exclamação foi agrupada à esquerda, como a gramática determina.",
      "audio": "audio/ast_0.wav",
      "inicio": 1.0,
-     "duracao": 13.098,
+     "duracao": 15.32,
      "legendas": [
       {
        "texto": "O resultado é a árvore sintática abstrata, que podemos imprimir com o modo --ast.",
        "inicio": 1.0,
-       "fim": 6.052
+       "fim": 6.909
       },
       {
        "texto": "Veja que a concatenação do texto Olá com o nome do jogador e com a exclamação foi",
-       "inicio": 6.052,
-       "fim": 11.104
+       "inicio": 6.909,
+       "fim": 12.818
       },
       {
        "texto": "agrupada à esquerda, como a gramática determina.",
-       "inicio": 11.104,
-       "fim": 14.098
+       "inicio": 12.818,
+       "fim": 16.32
       }
      ]
     }
    ],
-   "duracao": 15.698
+   "duracao": 17.92
   },
   {
    "id": "erro_sintatico",
@@ -758,32 +758,32 @@
      "texto": "Agora uma entrada sintaticamente inválida. O se da linha sete não foi fechado; então o fim da linha nove fecha o se, e o quando fica aberto. Ao encontrar a palavra comando, o analisador relata: esperado fim para fechar quando, aberto na linha seis.",
      "audio": "audio/erro_sintatico_0.wav",
      "inicio": 1.0,
-     "duracao": 16.559,
+     "duracao": 14.98,
      "legendas": [
       {
        "texto": "Agora uma entrada sintaticamente inválida.",
        "inicio": 1.0,
-       "fim": 3.85
+       "fim": 3.579
       },
       {
        "texto": "O se da linha sete não foi fechado;",
-       "inicio": 3.85,
-       "fim": 6.226
+       "inicio": 3.579,
+       "fim": 5.727
       },
       {
        "texto": "então o fim da linha nove fecha o se, e o quando fica aberto.",
-       "inicio": 6.226,
-       "fim": 10.365
+       "inicio": 5.727,
+       "fim": 9.472
       },
       {
        "texto": "Ao encontrar a palavra comando, o analisador relata:",
-       "inicio": 10.365,
-       "fim": 13.894
+       "inicio": 9.472,
+       "fim": 12.665
       },
       {
        "texto": "esperado fim para fechar quando, aberto na linha seis.",
-       "inicio": 13.894,
-       "fim": 17.559
+       "inicio": 12.665,
+       "fim": 15.98
       }
      ]
     },
@@ -792,23 +792,23 @@
      "nome": "Gabriel Magela",
      "texto": "O analisador sintático para no primeiro erro, sempre no formato esperado isto, mas foi encontrado aquilo, acompanhado de uma dica.",
      "audio": "audio/erro_sintatico_1.wav",
-     "inicio": 18.359,
-     "duracao": 8.139,
+     "inicio": 16.78,
+     "duracao": 8.36,
      "legendas": [
       {
        "texto": "O analisador sintático para no primeiro erro, sempre no formato esperado isto, mas",
-       "inicio": 18.359,
-       "fim": 23.533
+       "inicio": 16.78,
+       "fim": 22.094
       },
       {
        "texto": "foi encontrado aquilo, acompanhado de uma dica.",
-       "inicio": 23.533,
-       "fim": 26.498
+       "inicio": 22.094,
+       "fim": 25.14
       }
      ]
     }
    ],
-   "duracao": 28.098
+   "duracao": 26.74
   },
   {
    "id": "semantica_conceito",
@@ -838,27 +838,27 @@
      "texto": "O passo três B é o analisador semântico. A diferença para o erro sintático é central: um erro sintático é uma sequência de tokens que a gramática não gera. Um erro semântico está gramaticalmente correto, mas viola uma regra de significado.",
      "audio": "audio/semantica_conceito_0.wav",
      "inicio": 1.0,
-     "duracao": 15.828,
+     "duracao": 14.58,
      "legendas": [
       {
        "texto": "O passo três B é o analisador semântico.",
        "inicio": 1.0,
-       "fim": 3.683
+       "fim": 3.471
       },
       {
        "texto": "A diferença para o erro sintático é central:",
-       "inicio": 3.683,
-       "fim": 6.634
+       "inicio": 3.471,
+       "fim": 6.189
       },
       {
        "texto": "um erro sintático é uma sequência de tokens que a gramática não gera.",
-       "inicio": 6.634,
-       "fim": 11.261
+       "inicio": 6.189,
+       "fim": 10.452
       },
       {
        "texto": "Um erro semântico está gramaticalmente correto, mas viola uma regra de significado.",
-       "inicio": 11.261,
-       "fim": 16.828
+       "inicio": 10.452,
+       "fim": 15.58
       }
      ]
     },
@@ -867,33 +867,33 @@
      "nome": "Gabriel Magela",
      "texto": "Neste programa, pontos igual a dez, entre aspas, é uma atribuição válida pela produção 23. Por isso o pré-processamento, a análise léxica e a análise sintática passam. Mas pontos foi declarada como inteiro e recebe um texto, e a análise semântica rejeita o programa com o erro SEM03.",
      "audio": "audio/semantica_conceito_1.wav",
-     "inicio": 17.628,
-     "duracao": 19.903,
+     "inicio": 16.38,
+     "duracao": 21.76,
      "legendas": [
       {
        "texto": "Neste programa, pontos igual a dez, entre aspas, é uma atribuição válida pela produção 23.",
-       "inicio": 17.628,
-       "fim": 24.025
+       "inicio": 16.38,
+       "fim": 23.374
       },
       {
        "texto": "Por isso o pré-processamento, a análise léxica e a análise sintática passam.",
-       "inicio": 24.025,
-       "fim": 29.427
+       "inicio": 23.374,
+       "fim": 29.281
       },
       {
        "texto": "Mas pontos foi declarada como inteiro e recebe um texto, e a análise semântica",
-       "inicio": 29.427,
-       "fim": 34.972
+       "inicio": 29.281,
+       "fim": 35.342
       },
       {
        "texto": "rejeita o programa com o erro SEM03.",
-       "inicio": 34.972,
-       "fim": 37.531
+       "inicio": 35.342,
+       "fim": 38.14
       }
      ]
     }
    ],
-   "duracao": 39.131
+   "duracao": 39.74
   },
   {
    "id": "semantica_impl",
@@ -918,37 +918,37 @@
      "texto": "A implementação usa uma tabela de símbolos em forma de pilha, com nível de escopo. Abrir um bloco aumenta o nível; fechá-lo remove os símbolos daquele nível. As duas regras principais são a declaração antes do uso, sem duplicidade, e a compatibilidade de tipos: um valor é aceito se tiver o mesmo tipo do destino, ou se for inteiro indo para decimal.",
      "audio": "audio/semantica_impl_0.wav",
      "inicio": 1.0,
-     "duracao": 19.671,
+     "duracao": 23.75,
      "legendas": [
       {
        "texto": "A implementação usa uma tabela de símbolos em forma de pilha, com nível de escopo.",
        "inicio": 1.0,
-       "fim": 5.675
+       "fim": 6.645
       },
       {
        "texto": "Abrir um bloco aumenta o nível;",
-       "inicio": 5.675,
-       "fim": 7.443
+       "inicio": 6.645,
+       "fim": 8.779
       },
       {
        "texto": "fechá-lo remove os símbolos daquele nível.",
-       "inicio": 7.443,
-       "fim": 9.838
+       "inicio": 8.779,
+       "fim": 11.67
       },
       {
        "texto": "As duas regras principais são a declaração antes do uso, sem duplicidade, e a",
-       "inicio": 9.838,
-       "fim": 14.228
+       "inicio": 11.67,
+       "fim": 16.971
       },
       {
        "texto": "compatibilidade de tipos:",
-       "inicio": 14.228,
-       "fim": 15.653
+       "inicio": 16.971,
+       "fim": 18.692
       },
       {
        "texto": "um valor é aceito se tiver o mesmo tipo do destino, ou se for inteiro indo para decimal.",
-       "inicio": 15.653,
-       "fim": 20.671
+       "inicio": 18.692,
+       "fim": 24.75
       }
      ]
     },
@@ -957,23 +957,23 @@
      "nome": "José Luiz",
      "texto": "Ao todo verificamos 19 regras, como condição lógica no se, propriedade somente leitura e cancelamento de evento apenas em eventos canceláveis.",
      "audio": "audio/semantica_impl_1.wav",
-     "inicio": 21.471,
-     "duracao": 8.626,
+     "inicio": 25.55,
+     "duracao": 10.38,
      "legendas": [
       {
        "texto": "Ao todo verificamos 19 regras, como condição lógica no se, propriedade somente",
-       "inicio": 21.471,
-       "fim": 26.243
+       "inicio": 25.55,
+       "fim": 31.292
       },
       {
        "texto": "leitura e cancelamento de evento apenas em eventos canceláveis.",
-       "inicio": 26.243,
-       "fim": 30.097
+       "inicio": 31.292,
+       "fim": 35.93
       }
      ]
     }
    ],
-   "duracao": 31.697
+   "duracao": 37.53
   },
   {
    "id": "semantica_demo",
@@ -990,37 +990,37 @@
      "texto": "Diferente do sintático, o semântico continua após um erro e relata todos. Para evitar erros em cascata, uma expressão com erro recebe um tipo especial, compatível com tudo. E, para nomes desconhecidos, sugerimos o mais parecido, usando a distância de Levenshtein: você quis dizer enviar?",
      "audio": "audio/semantica_demo_0.wav",
      "inicio": 1.0,
-     "duracao": 16.757,
+     "duracao": 18.78,
      "legendas": [
       {
        "texto": "Diferente do sintático, o semântico continua após um erro e relata todos.",
        "inicio": 1.0,
-       "fim": 5.322
+       "fim": 5.844
       },
       {
        "texto": "Para evitar erros em cascata, uma expressão com erro recebe um tipo especial,",
-       "inicio": 5.322,
-       "fim": 9.882
+       "inicio": 5.844,
+       "fim": 10.954
       },
       {
        "texto": "compatível com tudo.",
-       "inicio": 9.882,
-       "fim": 11.066
+       "inicio": 10.954,
+       "fim": 12.281
       },
       {
        "texto": "E, para nomes desconhecidos, sugerimos o mais parecido, usando a distância de Levenshtein:",
-       "inicio": 11.066,
-       "fim": 16.395
+       "inicio": 12.281,
+       "fim": 18.254
       },
       {
        "texto": "você quis dizer enviar?",
-       "inicio": 16.395,
-       "fim": 17.757
+       "inicio": 18.254,
+       "fim": 19.78
       }
      ]
     }
    ],
-   "duracao": 19.357
+   "duracao": 21.38
   },
   {
    "id": "execucao",
@@ -1037,27 +1037,27 @@
      "texto": "Com o programa validado, vem o resultado final. O interpretador percorre a árvore anotada e executa o plugin em um servidor simulado, guiado por um arquivo de cenário: jogadores entram, conversam, executam comandos e o relógio avança.",
      "audio": "audio/execucao_0.wav",
      "inicio": 1.0,
-     "duracao": 15.002,
+     "duracao": 12.88,
      "legendas": [
       {
        "texto": "Com o programa validado, vem o resultado final.",
        "inicio": 1.0,
-       "fim": 4.052
+       "fim": 3.621
       },
       {
        "texto": "O interpretador percorre a árvore anotada e executa o plugin em um servidor",
-       "inicio": 4.052,
-       "fim": 8.923
+       "inicio": 3.621,
+       "fim": 7.802
       },
       {
        "texto": "simulado, guiado por um arquivo de cenário:",
-       "inicio": 8.923,
-       "fim": 11.716
+       "inicio": 7.802,
+       "fim": 10.2
       },
       {
        "texto": "jogadores entram, conversam, executam comandos e o relógio avança.",
-       "inicio": 11.716,
-       "fim": 16.002
+       "inicio": 10.2,
+       "fim": 13.88
       }
      ]
     },
@@ -1066,28 +1066,28 @@
      "nome": "Gabriel Magela",
      "texto": "Na saída vemos o contador de visitas, o anúncio do primeiro jogador, a mensagem ajuda sendo cancelada, a contagem regressiva com o laço para, a mensagem de uso quando o argumento não é inteiro, e o temporizador disparando aos 60 segundos.",
      "audio": "audio/execucao_1.wav",
-     "inicio": 16.802,
-     "duracao": 14.454,
+     "inicio": 14.68,
+     "duracao": 13.04,
      "legendas": [
       {
        "texto": "Na saída vemos o contador de visitas, o anúncio do primeiro jogador, a mensagem",
-       "inicio": 16.802,
-       "fim": 21.64
+       "inicio": 14.68,
+       "fim": 19.045
       },
       {
        "texto": "ajuda sendo cancelada, a contagem regressiva com o laço para, a mensagem de uso",
-       "inicio": 21.64,
-       "fim": 26.479
+       "inicio": 19.045,
+       "fim": 23.41
       },
       {
        "texto": "quando o argumento não é inteiro, e o temporizador disparando aos 60 segundos.",
-       "inicio": 26.479,
-       "fim": 31.256
+       "inicio": 23.41,
+       "fim": 27.72
       }
      ]
     }
    ],
-   "duracao": 32.856
+   "duracao": 29.32
   },
   {
    "id": "java",
@@ -1108,27 +1108,27 @@
      "texto": "O segundo resultado é a tradução para a JVM. O gerador transforma a árvore em uma classe Java que estende ScriptFM. Variáveis globais viram campos, funções viram métodos, eventos e comandos são registrados no método iniciar, e o se vira if e else.",
      "audio": "audio/java_0.wav",
      "inicio": 1.0,
-     "duracao": 15.538,
+     "duracao": 18.27,
      "legendas": [
       {
        "texto": "O segundo resultado é a tradução para a JVM.",
        "inicio": 1.0,
-       "fim": 3.802
+       "fim": 4.295
       },
       {
        "texto": "O gerador transforma a árvore em uma classe Java que estende ScriptFM.",
-       "inicio": 3.802,
-       "fim": 8.259
+       "inicio": 4.295,
+       "fim": 9.536
       },
       {
        "texto": "Variáveis globais viram campos, funções viram métodos, eventos e comandos são",
-       "inicio": 8.259,
-       "fim": 13.163
+       "inicio": 9.536,
+       "fim": 15.302
       },
       {
        "texto": "registrados no método iniciar, e o se vira if e else.",
-       "inicio": 13.163,
-       "fim": 16.538
+       "inicio": 15.302,
+       "fim": 19.27
       }
      ]
     },
@@ -1137,23 +1137,23 @@
      "nome": "José Luiz",
      "texto": "Funções auxiliares garantem a mesma formatação de decimais e o mesmo tratamento de divisão por zero do interpretador.",
      "audio": "audio/java_1.wav",
-     "inicio": 17.338,
-     "duracao": 6.467,
+     "inicio": 20.07,
+     "duracao": 8.02,
      "legendas": [
       {
        "texto": "Funções auxiliares garantem a mesma formatação de decimais e o mesmo tratamento de",
-       "inicio": 17.338,
-       "fim": 21.909
+       "inicio": 20.07,
+       "fim": 25.739
       },
       {
        "texto": "divisão por zero do interpretador.",
-       "inicio": 21.909,
-       "fim": 23.804
+       "inicio": 25.739,
+       "fim": 28.09
       }
      ]
     }
    ],
-   "duracao": 25.404
+   "duracao": 29.69
   },
   {
    "id": "jvm",
@@ -1170,22 +1170,22 @@
      "texto": "O script fm-jvm traduz, compila com javac e executa o bytecode na máquina virtual Java, com um simulador que lê os mesmos cenários. A saída é idêntica, linha a linha, à do interpretador em C.",
      "audio": "audio/jvm_0.wav",
      "inicio": 1.0,
-     "duracao": 12.657,
+     "duracao": 13.12,
      "legendas": [
       {
        "texto": "O script fm-jvm traduz, compila com javac e executa o bytecode na máquina virtual",
        "inicio": 1.0,
-       "fim": 6.424
+       "fim": 6.623
       },
       {
        "texto": "Java, com um simulador que lê os mesmos cenários.",
-       "inicio": 6.424,
-       "fim": 9.706
+       "inicio": 6.623,
+       "fim": 10.024
       },
       {
        "texto": "A saída é idêntica, linha a linha, à do interpretador em C.",
-       "inicio": 9.706,
-       "fim": 13.657
+       "inicio": 10.024,
+       "fim": 14.12
       }
      ]
     },
@@ -1194,23 +1194,23 @@
      "nome": "José Luiz",
      "texto": "O mesmo código gerado, junto com um adaptador para a API do Paper e o plugin.yml gerado, é empacotado em um arquivo jar instalável em servidores Paper.",
      "audio": "audio/jvm_1.wav",
-     "inicio": 14.457,
-     "duracao": 9.23,
+     "inicio": 14.92,
+     "duracao": 9.38,
      "legendas": [
       {
        "texto": "O mesmo código gerado, junto com um adaptador para a API do Paper e o plugin.yml",
-       "inicio": 14.457,
-       "fim": 19.379
+       "inicio": 14.92,
+       "fim": 19.923
       },
       {
        "texto": "gerado, é empacotado em um arquivo jar instalável em servidores Paper.",
-       "inicio": 19.379,
-       "fim": 23.686
+       "inicio": 19.923,
+       "fim": 24.3
       }
      ]
     }
    ],
-   "duracao": 25.286
+   "duracao": 25.9
   },
   {
    "id": "testes",
@@ -1227,27 +1227,27 @@
      "texto": "Para garantir tudo isso, criamos 36 testes automatizados: programas válidos passando por todas as fases, saídas do interpretador comparadas com um gabarito, 24 programas inválidos que precisam falhar com o código de erro esperado, e a equivalência entre o interpretador e a JVM. Todos passam.",
      "audio": "audio/testes_0.wav",
      "inicio": 1.0,
-     "duracao": 20.853,
+     "duracao": 18.04,
      "legendas": [
       {
        "texto": "Para garantir tudo isso, criamos 36 testes automatizados:",
        "inicio": 1.0,
-       "fim": 5.113
+       "fim": 4.558
       },
       {
        "texto": "programas válidos passando por todas as fases, saídas do interpretador comparadas",
-       "inicio": 5.113,
-       "fim": 10.958
+       "inicio": 4.558,
+       "fim": 9.614
       },
       {
        "texto": "com um gabarito, 24 programas inválidos que precisam falhar com o código de erro",
-       "inicio": 10.958,
-       "fim": 16.73
+       "inicio": 9.614,
+       "fim": 14.608
       },
       {
        "texto": "esperado, e a equivalência entre o interpretador e a JVM. Todos passam.",
-       "inicio": 16.73,
-       "fim": 21.853
+       "inicio": 14.608,
+       "fim": 19.04
       }
      ]
     },
@@ -1256,23 +1256,23 @@
      "nome": "Gabriel Magela",
      "texto": "Também executamos o compilador com os sanitizadores de memória do GCC e com entradas aleatórias, sem falhas.",
      "audio": "audio/testes_1.wav",
-     "inicio": 22.653,
-     "duracao": 7.314,
+     "inicio": 19.84,
+     "duracao": 6.94,
      "legendas": [
       {
        "texto": "Também executamos o compilador com os sanitizadores de memória do GCC e com entradas",
-       "inicio": 22.653,
-       "fim": 28.395
+       "inicio": 19.84,
+       "fim": 25.288
       },
       {
        "texto": "aleatórias, sem falhas.",
-       "inicio": 28.395,
-       "fim": 29.967
+       "inicio": 25.288,
+       "fim": 26.78
       }
      ]
     }
    ],
-   "duracao": 31.567
+   "duracao": 28.38
   },
   {
    "id": "conclusao",
@@ -1286,22 +1286,22 @@
      "texto": "Em resumo, a FMSL integra pré-processamento, análise léxica, sintática e semântica, com mensagens de erro claras, e vai além da validação: ela interpreta e traduz para a JVM.",
      "audio": "audio/conclusao_0.wav",
      "inicio": 1.0,
-     "duracao": 13.41,
+     "duracao": 12.32,
      "legendas": [
       {
        "texto": "Em resumo, a FMSL integra pré-processamento, análise léxica, sintática e semântica,",
        "inicio": 1.0,
-       "fim": 7.471
+       "fim": 6.945
       },
       {
        "texto": "com mensagens de erro claras, e vai além da validação:",
-       "inicio": 7.471,
-       "fim": 11.681
+       "inicio": 6.945,
+       "fim": 10.813
       },
       {
        "texto": "ela interpreta e traduz para a JVM.",
-       "inicio": 11.681,
-       "fim": 14.41
+       "inicio": 10.813,
+       "fim": 13.32
       }
      ]
     },
@@ -1310,29 +1310,29 @@
      "nome": "José Luiz",
      "texto": "Como trabalhos futuros, pretendemos adicionar listas, recuperação de erros sintáticos e um servidor de linguagem para editores. Obrigado pela atenção.",
      "audio": "audio/conclusao_1.wav",
-     "inicio": 15.21,
-     "duracao": 9.197,
+     "inicio": 14.12,
+     "duracao": 9.84,
      "legendas": [
       {
        "texto": "Como trabalhos futuros, pretendemos adicionar listas, recuperação de erros",
-       "inicio": 15.21,
-       "fim": 19.808
+       "inicio": 14.12,
+       "fim": 19.04
       },
       {
        "texto": "sintáticos e um servidor de linguagem para editores.",
-       "inicio": 19.808,
-       "fim": 23.039
+       "inicio": 19.04,
+       "fim": 22.497
       },
       {
        "texto": "Obrigado pela atenção.",
-       "inicio": 23.039,
-       "fim": 24.406
+       "inicio": 22.497,
+       "fim": 23.96
       }
      ]
     }
    ],
-   "duracao": 26.006
+   "duracao": 25.56
   }
  ],
- "duracaoTotal": 585.04
+ "duracaoTotal": 623.17
 }

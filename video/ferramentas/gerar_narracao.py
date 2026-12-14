@@ -210,7 +210,7 @@ def main():
         json.dump(dados, f, ensure_ascii=False)
 
     m, s = divmod(int(t_global), 60)
-    print(f"{len(tarefas)} falas sintetizadas; duração total {m} min {s} s; {n_leg} legendas")
+    print(f"{len(tarefas)} falas processadas; duração total {m} min {s} s; {n_leg} legendas")
 
 
 if __name__ == "__main__":
