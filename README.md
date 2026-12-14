@@ -3,6 +3,9 @@
 Trabalho final de **Compiladores** — PUC Goiás
 **José Luiz Albino Caetano Franco** e **Gabriel Magela**
 
+- 🎬 **Vídeo de apresentação:** [apresentacao.mp4](https://github.com/JoseLuizFranco/fmsl/releases/download/v1.0/apresentacao.mp4) (10min23s; legendas em [`video/out/legendas.srt`](video/out/legendas.srt), transcrição em [`video/out/transcricao.txt`](video/out/transcricao.txt))
+- 📄 **Relatório:** [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf)
+
 FMSL é uma linguagem de script **em português**, simples e **"LLM-first"**,
 para escrever **plugins de servidores Minecraft (Paper)**. O compilador `fmc`,
 escrito em **C**, implementa todas as fases estudadas na disciplina e entrega
